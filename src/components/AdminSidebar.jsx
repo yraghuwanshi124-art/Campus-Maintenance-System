@@ -77,7 +77,7 @@ const menuItems = [
       {/* ================= SIDEBAR ================= */}
 
       <aside
-        className={`fixed left-0 top-0 z-40 h-screen overflow-hidden border-r shadow-xl transition-all duration-300 ${
+        className={`fixed left-0 top-0 z-40 flex h-screen flex-col overflow-hidden border-r shadow-xl transition-all duration-300 ${
           darkMode
             ? "border-slate-800 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-slate-200"
             : "border-indigo-100 bg-gradient-to-b from-indigo-50 via-white to-slate-50 text-slate-700"
@@ -145,7 +145,7 @@ const menuItems = [
 
         {/* ================= NAVIGATION ================= */}
 
-        <nav className="relative flex-1 overflow-y-auto px-3 py-6">
+        <nav className="no-scrollbar relative flex-1 overflow-y-auto px-3 py-6">
           {isOpen && (
             <div className="mb-4 px-3">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
@@ -227,7 +227,7 @@ const menuItems = [
         {/* ================= BOTTOM SECTION ================= */}
 
         <div
-          className={`absolute bottom-0 left-0 right-0 border-t backdrop-blur-sm ${
+          className={`relative shrink-0 border-t backdrop-blur-sm ${
             darkMode
               ? "border-slate-800 bg-slate-900/95"
               : "border-indigo-100 bg-white/95"
