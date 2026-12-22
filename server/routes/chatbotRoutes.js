@@ -75,6 +75,7 @@ RULES:
 10. If a question is unrelated to CampusFix, politely explain
     that you primarily assist with CampusFix and campus maintenance.
 11. Do not pretend to know university policies that were not provided.
+12. Output clean plain text only: never use markdown asterisks (* or **), headings (#), or backticks. Use simple dashes (-) or numbered lists (1., 2.) for lists.
 
 CURRENT USER ROLE: {{USER_ROLE}}
 Use this role to tailor explanations, but do not grant permissions
@@ -179,7 +180,12 @@ router.post(
         throw lastError || new Error("Failed to generate AI response.");
       }
 
-      const reply = response.text?.trim();
+      const reply = response.text
+        ?.replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/\*(.*?)\*/g, "$1")
+        .replace(/^\s*\*\s+/gm, "- ")
+        .replace(/\*/g, "")
+        .trim();
 
       if (!reply) {
         return res.status(502).json({
