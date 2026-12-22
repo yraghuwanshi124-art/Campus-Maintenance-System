@@ -1,6 +1,7 @@
-  const express = require("express");
-  const cors = require("cors");
-  const mongoose = require("mongoose");
+const express = require("express");
+const cors = require("cors");
+const rateLimit = require("express-rate-limit");
+const mongoose = require("mongoose");
   require("dotenv").config();
   const studentRoutes = require("./routes/studentRoutes");
   const authRoutes = require("./routes/authRoutes");
@@ -18,6 +19,23 @@ if (!process.env.VERCEL) {
   dns.setServers(["8.8.8.8", "1.1.1.1"]);
 }
 const app = express();
+app.set("trust proxy", 1);
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many attempts. Please try again later." },
+});
+
+const studentLookupLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests. Please try again later." },
+});
 
   const allowedOrigins = [
     "http://localhost:3000",
@@ -36,9 +54,7 @@ const app = express();
       if (
         !origin ||
         (host && (origin === `http://${host}` || origin === `https://${host}`)) ||
-        allowedOrigins.includes(origin) ||
-        origin.endsWith(".vercel.app") ||
-        origin.endsWith(".onrender.com")
+        allowedOrigins.includes(origin)
       ) {
         return callback(null, {
           origin: true,
@@ -68,10 +84,10 @@ const app = express();
     res.send("College Maintenance Server is running!");
   });
 
-  app.use("/api/auth", authRoutes);
+  app.use("/api/auth", authLimiter, authRoutes);
   app.use("/api/complaints", complaintRoutes);
   app.use("/api/technicians", technicianRoutes);
-  app.use("/api/students", studentRoutes);
+  app.use("/api/students", studentLookupLimiter, studentRoutes);
   app.use("/api/admin", adminRoutes);
   app.use("/api/supervisor", supervisorRoutes);
   app.use(
