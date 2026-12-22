@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useMemo, useState } from "react";
@@ -379,15 +379,15 @@ function SupervisorTechnicians() {
 
     const getSpecializationIcon = (specialization) => {
         const icons = {
-            Electrician: "âš¡",
-            "Computer Technician": "ðŸ’»",
-            "AC Technician": "â„ï¸",
-            Carpenter: "ðŸªš",
-            Plumber: "ðŸ”§",
-            General: "ðŸ› ï¸",
+            Electrician: "⚡",
+            "Computer Technician": "💻",
+            "AC Technician": "❄️",
+            Carpenter: "🪚",
+            Plumber: "🔧",
+            General: "🛠️",
         };
 
-        return icons[specialization] || "ðŸ‘¨â€ðŸ”§";
+        return icons[specialization] || "👨‍🔧";
     };
 
     // =====================================================
@@ -503,8 +503,8 @@ function SupervisorTechnicians() {
                                 }`}
                             >
                                 {refreshing
-                                    ? "â†» Refreshing..."
-                                    : "â†» Refresh"}
+                                    ? "↻ Refreshing..."
+                                    : "↻ Refresh"}
                             </button>
 
                             <button
@@ -532,7 +532,7 @@ function SupervisorTechnicians() {
                                 : "border-emerald-200 bg-emerald-50 text-emerald-700"
                         }`}>
                             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15">
-                                âœ“
+                                ✓
                             </span>
 
                             <span>{message}</span>
@@ -542,7 +542,7 @@ function SupervisorTechnicians() {
                                 onClick={() => setMessage("")}
                                 className="ml-auto"
                             >
-                                âœ•
+                                ✕
                             </button>
                         </div>
                     )}
@@ -564,7 +564,7 @@ function SupervisorTechnicians() {
                                 onClick={() => setErrorMessage("")}
                                 className="ml-auto"
                             >
-                                âœ•
+                                ✕
                             </button>
                         </div>
                     )}
@@ -587,7 +587,7 @@ function SupervisorTechnicians() {
                                         ? "bg-indigo-500/15"
                                         : "bg-white"
                                 }`}>
-                                    ðŸ¢
+                                    🏢
                                 </div>
 
                                 <div>
@@ -612,7 +612,7 @@ function SupervisorTechnicians() {
                                     ? "border-indigo-500/20 bg-slate-900 text-indigo-300"
                                     : "border-indigo-100 bg-white text-indigo-700"
                             }`}>
-                                ðŸ” Block Restricted
+                                🔐 Block Restricted
                             </div>
                         </div>
                     </section>
@@ -625,7 +625,7 @@ function SupervisorTechnicians() {
                         <StatCard
                             title="Total Technicians"
                             value={totalTechnicians}
-                            icon="ðŸ‘¨â€ðŸ”§"
+                            icon="👨‍🔧"
                             iconBg={darkMode ? "bg-indigo-500/15" : "bg-indigo-50"}
                             description="Registered technicians"
                         />
@@ -633,7 +633,7 @@ function SupervisorTechnicians() {
                         <StatCard
                             title="Specializations"
                             value={totalSpecializations}
-                            icon="ðŸ› ï¸"
+                            icon="🛠️"
                             iconBg={darkMode ? "bg-violet-500/15" : "bg-violet-50"}
                             description="Available skill categories"
                             valueColor="text-violet-500"
@@ -642,7 +642,7 @@ function SupervisorTechnicians() {
                         <StatCard
                             title="Assigned Blocks"
                             value={totalAssignedBlocks}
-                            icon="ðŸ¢"
+                            icon="🏢"
                             iconBg={darkMode ? "bg-amber-500/15" : "bg-amber-50"}
                             description="Blocks covered by technicians"
                             valueColor="text-amber-500"
@@ -650,8 +650,8 @@ function SupervisorTechnicians() {
 
                         <StatCard
                             title="Team Availability"
-                            value={totalTechnicians > 0 ? "Active" : "â€”"}
-                            icon="âœ“"
+                            value={totalTechnicians > 0 ? "Active" : "—"}
+                            icon="✓"
                             iconBg={darkMode ? "bg-emerald-500/15" : "bg-emerald-50"}
                             description="Technician team overview"
                             valueColor="text-emerald-500"
@@ -676,7 +676,7 @@ function SupervisorTechnicians() {
                         <div className="grid gap-3 md:grid-cols-[1fr_240px_auto]">
                             <div className="relative">
                                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-                                    ðŸ”Ž
+                                    🔎
                                 </span>
 
                                 <input
@@ -789,7 +789,7 @@ function SupervisorTechnicians() {
                                     ? "bg-slate-700"
                                     : "bg-indigo-50"
                             }`}>
-                                ðŸ‘¨â€ðŸ”§
+                                👨‍🔧
                             </div>
 
                             <h3 className={`mt-5 text-lg font-black ${headingText}`}>
@@ -857,7 +857,7 @@ function SupervisorTechnicians() {
                                                         ? "bg-indigo-500/15"
                                                         : "bg-indigo-100"
                                                 }`}>
-                                                    ðŸ‘¨â€ðŸ”§
+                                                    👨‍🔧
                                                 </div>
 
                                                 <div className="min-w-0 flex-1">
@@ -891,7 +891,7 @@ function SupervisorTechnicians() {
                                                     ? "border-slate-700 bg-slate-900/60"
                                                     : "border-slate-100 bg-slate-50"
                                             }`}>
-                                                <span className="text-lg">ðŸ¢</span>
+                                                <span className="text-lg">🏢</span>
 
                                                 <div className="min-w-0">
                                                     <p className={`text-[9px] font-black uppercase tracking-wider ${secondaryText}`}>
@@ -938,7 +938,7 @@ function SupervisorTechnicians() {
                                             >
                                                 {deletingId === technician._id
                                                     ? "Deleting..."
-                                                    : "ðŸ—‘ï¸ Delete Technician"}
+                                                    : "🗑️ Delete Technician"}
                                             </button>
                                         </div>
                                     </article>
@@ -979,7 +979,7 @@ function SupervisorTechnicians() {
                                         ? "bg-indigo-500/15"
                                         : "bg-indigo-100"
                                 }`}>
-                                    ðŸ‘¨â€ðŸ”§
+                                    👨‍🔧
                                 </div>
 
                                 <div>
@@ -1003,7 +1003,7 @@ function SupervisorTechnicians() {
                                         : "text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                                 }`}
                             >
-                                âœ•
+                                ✕
                             </button>
                         </div>
 
@@ -1159,7 +1159,7 @@ function SupervisorTechnicians() {
                                                 : "text-slate-500 hover:bg-slate-100"
                                         }`}
                                     >
-                                        {showPassword ? "ðŸ™ˆ" : "ðŸ‘ï¸"}
+                                        {showPassword ? "🙈" : "👁️"}
                                     </button>
                                 </div>
 
@@ -1176,7 +1176,7 @@ function SupervisorTechnicians() {
                                         ? "border-red-500/30 bg-red-500/10 text-red-300"
                                         : "border-red-200 bg-red-50 text-red-700"
                                 }`}>
-                                    âš ï¸ {errorMessage}
+                                    ⚠️ {errorMessage}
                                 </div>
                             )}
 
@@ -1188,7 +1188,7 @@ function SupervisorTechnicians() {
                                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                                         : "border-emerald-200 bg-emerald-50 text-emerald-700"
                                 }`}>
-                                    âœ“ {message}
+                                    ✓ {message}
                                 </div>
                             )}
 
@@ -1222,7 +1222,7 @@ function SupervisorTechnicians() {
                                 >
                                     {loading
                                         ? "Creating..."
-                                        : "Create Technician â†’"}
+                                        : "Create Technician →"}
                                 </button>
                             </div>
                         </form>
@@ -1243,4 +1243,3 @@ function SupervisorTechnicians() {
 }
 
 export default SupervisorTechnicians;
-

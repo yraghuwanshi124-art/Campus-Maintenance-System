@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/router";
@@ -312,7 +312,7 @@ function Register() {
                   : "bg-slate-100 text-slate-400"
               }`}
             >
-              {step > item.number ? "âœ“" : item.number}
+              {step > item.number ? "✓" : item.number}
             </div>
 
             <span
@@ -611,7 +611,7 @@ function Register() {
                   className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 hover:shadow-lg hover:shadow-blue-700/20 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Sending OTP..." : "Continue"}
-                  {!loading && <span>â†’</span>}
+                  {!loading && <span>→</span>}
                 </button>
               </form>
             )}
@@ -657,7 +657,7 @@ function Register() {
                   disabled={loading}
                   className="mt-6 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
                 >
-                  {loading ? "Verifying..." : "Verify Email â†’"}
+                  {loading ? "Verifying..." : "Verify Email →"}
                 </button>
 
                 <button
@@ -665,7 +665,7 @@ function Register() {
                   onClick={goBack}
                   className="mt-3 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
                 >
-                  â† Back
+                  ← Back
                 </button>
               </form>
             )}
@@ -679,7 +679,7 @@ function Register() {
               >
                 <div className="mb-5 rounded-lg bg-emerald-50 px-3.5 py-3">
                   <p className="text-sm font-semibold text-emerald-700">
-                    âœ“ Email successfully verified
+                    ✓ Email successfully verified
                   </p>
                   <p className="mt-1 break-all text-xs text-emerald-700">
                     {form.email}
@@ -742,7 +742,7 @@ function Register() {
                           item.valid ? "text-emerald-700" : "text-slate-500"
                         }`}
                       >
-                        {item.valid ? "âœ“" : "â—‹"} {item.label}
+                        {item.valid ? "✓" : "○"} {item.label}
                       </p>
                     ))}
                   </div>
@@ -787,7 +787,7 @@ function Register() {
                     }`}
                   >
                     {password === confirmPassword
-                      ? "âœ“ Passwords match"
+                      ? "✓ Passwords match"
                       : "Passwords do not match"}
                   </p>
                 )}
@@ -797,7 +797,7 @@ function Register() {
                   disabled={loading}
                   className="mt-6 w-full rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
                 >
-                  {loading ? "Creating Account..." : "Create Account âœ“"}
+                  {loading ? "Creating Account..." : "Create Account ✓"}
                 </button>
 
                 <button
@@ -805,7 +805,7 @@ function Register() {
                   onClick={goBack}
                   className="mt-3 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
                 >
-                  â† Back
+                  ← Back
                 </button>
               </form>
             )}
@@ -826,7 +826,7 @@ function Register() {
           </div>
 
           <p className="mt-5 text-center text-xs text-slate-400">
-            Â© {new Date().getFullYear()} CampusFix Â· Medi-Caps University
+            © {new Date().getFullYear()} CampusFix · Medi-Caps University
           </p>
         </div>
       </section>

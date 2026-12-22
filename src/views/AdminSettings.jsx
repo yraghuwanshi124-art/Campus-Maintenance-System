@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import api from "../services/api";
@@ -200,7 +200,7 @@ function AdminSettings() {
                 className={`mb-1 text-xs font-bold uppercase tracking-[0.2em] ${darkMode ? "text-indigo-300" : "text-indigo-600"
                   }`}
               >
-                CampusFix Â· Administration
+                CampusFix · Administration
               </p>
 
               <h1 className={`text-2xl font-black tracking-tight sm:text-3xl ${headingText}`}>
@@ -279,7 +279,7 @@ function AdminSettings() {
               <div className="flex items-center gap-3">
 
                 <div className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg ${iconBox}`}>
-                  ðŸ‘¤
+                  👤
                 </div>
 
                 <div>
@@ -348,7 +348,7 @@ function AdminSettings() {
                       : "bg-amber-50 text-amber-700"
                     }`}
                 >
-                  ðŸ”
+                  🔐
                 </div>
 
                 <div>
@@ -394,7 +394,7 @@ function AdminSettings() {
                       className={`absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm transition ${showPasswordButton}`}
                       aria-label={showCurrentPassword ? "Hide current password" : "Show current password"}
                     >
-                      {showCurrentPassword ? "ðŸ™ˆ" : "ðŸ‘ï¸"}
+                      {showCurrentPassword ? "🙈" : "👁️"}
                     </button>
                   </div>
                 </div>
@@ -422,7 +422,7 @@ function AdminSettings() {
                       className={`absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm transition ${showPasswordButton}`}
                       aria-label={showNewPassword ? "Hide new password" : "Show new password"}
                     >
-                      {showNewPassword ? "ðŸ™ˆ" : "ðŸ‘ï¸"}
+                      {showNewPassword ? "🙈" : "👁️"}
                     </button>
                   </div>
                 </div>
@@ -450,7 +450,7 @@ function AdminSettings() {
                       className={`absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm transition ${showPasswordButton}`}
                       aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                     >
-                      {showConfirmPassword ? "ðŸ™ˆ" : "ðŸ‘ï¸"}
+                      {showConfirmPassword ? "🙈" : "👁️"}
                     </button>
                   </div>
                 </div>
@@ -462,7 +462,7 @@ function AdminSettings() {
               <div className={`mt-6 rounded-2xl border p-5 ${requirementBox}`}>
 
                 <div className="flex items-center gap-2">
-                  <span className={requirementHeading}>ðŸ›¡ï¸</span>
+                  <span className={requirementHeading}>🛡️</span>
 
                   <p className={`text-sm font-bold ${requirementHeading}`}>
                     Password requirements
@@ -472,22 +472,22 @@ function AdminSettings() {
                 <div className={`mt-3 grid gap-3 text-xs sm:grid-cols-2 ${requirementText}`}>
 
                   <p className="flex items-center gap-2">
-                    <span className="font-bold">âœ“</span>
+                    <span className="font-bold">✓</span>
                     At least 6 characters
                   </p>
 
                   <p className="flex items-center gap-2">
-                    <span className="font-bold">âœ“</span>
+                    <span className="font-bold">✓</span>
                     New password must be different
                   </p>
 
                   <p className="flex items-center gap-2">
-                    <span className="font-bold">âœ“</span>
+                    <span className="font-bold">✓</span>
                     Confirm password must match
                   </p>
 
                   <p className="flex items-center gap-2">
-                    <span className="font-bold">âœ“</span>
+                    <span className="font-bold">✓</span>
                     Current password must be correct
                   </p>
 
@@ -498,7 +498,7 @@ function AdminSettings() {
 
               {passwordError && (
                 <div className={`mt-5 rounded-xl border px-4 py-3 text-sm font-semibold ${errorStyle}`}>
-                  âš ï¸ {passwordError}
+                  ⚠️ {passwordError}
                 </div>
               )}
 
@@ -506,7 +506,7 @@ function AdminSettings() {
 
               {passwordMessage && (
                 <div className={`mt-5 rounded-xl border px-4 py-3 text-sm font-semibold ${successStyle}`}>
-                  âœ“ {passwordMessage}
+                  ✓ {passwordMessage}
                 </div>
               )}
 
@@ -530,7 +530,7 @@ function AdminSettings() {
                     </>
                   ) : (
                     <>
-                      <span>ðŸ”’</span>
+                      <span>🔒</span>
                       Update Password
                     </>
                   )}
@@ -554,7 +554,7 @@ function AdminSettings() {
                       : "bg-purple-50 text-purple-700"
                     }`}
                 >
-                  âš™ï¸
+                  ⚙️
                 </div>
 
                 <div>
@@ -580,7 +580,7 @@ function AdminSettings() {
                     Application
                   </p>
 
-                  <span className="text-xl">ðŸ›ï¸</span>
+                  <span className="text-xl">🏛️</span>
                 </div>
 
                 <p className={`mt-3 text-lg font-black ${headingText}`}>
@@ -600,7 +600,7 @@ function AdminSettings() {
                     Version
                   </p>
 
-                  <span className="text-xl">ðŸ“¦</span>
+                  <span className="text-xl">📦</span>
                 </div>
 
                 <p className={`mt-3 text-lg font-black ${headingText}`}>
@@ -620,7 +620,7 @@ function AdminSettings() {
                     System Status
                   </p>
 
-                  <span className="text-xl">ðŸ–¥ï¸</span>
+                  <span className="text-xl">🖥️</span>
                 </div>
 
                 <div className="mt-3 flex items-center gap-2">
@@ -658,7 +658,7 @@ function AdminSettings() {
                       : "bg-red-50 text-red-600"
                     }`}
                 >
-                  ðŸšª
+                  🚪
                 </div>
 
                 <div>
@@ -681,7 +681,7 @@ function AdminSettings() {
                     : "bg-red-50 text-red-600 hover:bg-red-100"
                   }`}
               >
-                Logout â†’
+                Logout →
               </button>
 
             </div>
@@ -690,7 +690,7 @@ function AdminSettings() {
           {/* Footer */}
 
           <footer className={`pb-4 text-center text-xs ${mutedText}`}>
-            CampusFix Administration Portal Â· Medi-Caps University
+            CampusFix Administration Portal · Medi-Caps University
           </footer>
 
         </main>

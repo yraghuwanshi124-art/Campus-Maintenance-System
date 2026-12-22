@@ -16,10 +16,7 @@ function ResetPassword() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const email =
-    typeof window !== "undefined"
-      ? localStorage.getItem("resetPasswordEmail")
-      : null;
+  const email = typeof window !== "undefined" ? localStorage.getItem("resetPasswordEmail") : null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -91,7 +88,7 @@ const data = response.data;
           <div className="text-center">
 
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-3xl">
-              ðŸ”‘
+              🔑
             </div>
 
             <h1 className="mt-5 text-3xl font-bold text-slate-800">
@@ -218,7 +215,7 @@ const data = response.data;
               onClick={() => navigate("/login")}
               className="font-semibold text-indigo-600 transition hover:text-indigo-700"
             >
-              â† Back to Login
+              ← Back to Login
             </button>
 
           </div>
@@ -237,4 +234,3 @@ const data = response.data;
 }
 
 export default ResetPassword;
-

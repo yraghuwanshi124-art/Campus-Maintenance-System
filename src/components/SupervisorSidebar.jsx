@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { NavLink } from "@/lib/router";
@@ -12,32 +12,32 @@ function SupervisorSidebar({ onLogout }) {
     {
       name: "Dashboard",
       path: "/supervisor/dashboard",
-      icon: "âŒ‚",
+      icon: "⌂",
     },
     {
       name: "Complaints",
       path: "/supervisor/complaints",
-      icon: "â–¤",
+      icon: "▤",
     },
     {
       name: "Technicians",
       path: "/supervisor/technicians",
-      icon: "â—‰",
+      icon: "◉",
     },
     {
       name: "Notifications",
       path: "/supervisor/notifications",
-      icon: "ðŸ””",
+      icon: "🔔",
     },
     {
       name: "AI Chatbot",
       path: "/supervisor/ai-chatbot",
-      icon: "ðŸ¤–",
+      icon: "🤖",
     },
     {
       name: "Settings",
       path: "/supervisor/settings",
-      icon: "âš™",
+      icon: "⚙",
     },
   ];
 
@@ -54,7 +54,7 @@ function SupervisorSidebar({ onLogout }) {
         } ${isOpen ? "left-[270px]" : "left-5"}`}
         aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
-        {isOpen ? "â€¹" : "â˜°"}
+        {isOpen ? "‹" : "☰"}
       </button>
 
       {/* Mobile Overlay */}
@@ -267,7 +267,7 @@ function SupervisorSidebar({ onLogout }) {
                   : "bg-slate-100 text-slate-600"
               }`}
             >
-              {darkMode ? "â˜€" : "â˜¾"}
+              {darkMode ? "☀" : "☾"}
             </span>
 
             {isOpen && (
@@ -299,7 +299,7 @@ function SupervisorSidebar({ onLogout }) {
                   : "bg-slate-50 text-slate-500 group-hover:bg-red-100 group-hover:text-red-600"
               }`}
             >
-              â†ª
+              ↪
             </span>
 
             {isOpen && (
@@ -315,4 +315,3 @@ function SupervisorSidebar({ onLogout }) {
 }
 
 export default SupervisorSidebar;
-

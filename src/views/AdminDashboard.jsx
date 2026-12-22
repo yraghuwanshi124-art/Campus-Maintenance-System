@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -403,7 +403,7 @@ function AdminDashboard() {
   // ================= FORMAT DATE =================
 
   const formatDateTime = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleString("en-IN", {
       day: "2-digit",
@@ -553,7 +553,7 @@ function AdminDashboard() {
               onClick={resetSupervisorForm}
               className="text-2xl opacity-70 hover:opacity-100"
             >
-              Ã—
+              ×
             </button>
           </div>
 
@@ -890,13 +890,13 @@ function AdminDashboard() {
 
             <div className="relative z-10 max-w-3xl text-white">
               <p className="text-sm font-semibold uppercase tracking-widest text-indigo-200">
-                Medi-Caps University â€¢ Administration
+                Medi-Caps University • Administration
               </p>
 
               <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
                 {user?.assignedBlocks?.length
                   ? `${user.assignedBlocks.join(", ")} Admin Dashboard`
-                  : "Admin Control Center ðŸ‘¨â€ðŸ’¼"}
+                  : "Admin Control Center 👨‍💼"}
               </h1>
 
               <p className="mt-4 max-w-2xl leading-7 text-indigo-100">
@@ -938,7 +938,7 @@ function AdminDashboard() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${darkMode ? "bg-indigo-950/60 text-indigo-300" : "bg-indigo-50"
                       }`}
                   >
-                    ðŸ“Š
+                    📊
                   </div>
                 </div>
 
@@ -968,7 +968,7 @@ function AdminDashboard() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${darkMode ? "bg-blue-950/60 text-blue-300" : "bg-blue-50"
                       }`}
                   >
-                    â³
+                    ⏳
                   </div>
                 </div>
 
@@ -998,7 +998,7 @@ function AdminDashboard() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${darkMode ? "bg-orange-950/60 text-orange-300" : "bg-orange-50"
                       }`}
                   >
-                    ðŸ‘¨â€ðŸ’¼
+                    👨‍💼
                   </div>
                 </div>
 
@@ -1028,7 +1028,7 @@ function AdminDashboard() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${darkMode ? "bg-purple-950/60 text-purple-300" : "bg-purple-50"
                       }`}
                   >
-                    ðŸ”§
+                    🔧
                   </div>
                 </div>
 
@@ -1058,7 +1058,7 @@ function AdminDashboard() {
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${darkMode ? "bg-emerald-950/60 text-emerald-300" : "bg-emerald-50"
                       }`}
                   >
-                    âœ…
+                    ✅
                   </div>
                 </div>
 
@@ -1083,7 +1083,7 @@ function AdminDashboard() {
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="text-white">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-                    ðŸ› ï¸ Maintenance Management
+                    🛠️ Maintenance Management
                   </div>
 
                   <h2 className="text-2xl font-extrabold sm:text-3xl">
@@ -1106,7 +1106,7 @@ function AdminDashboard() {
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex w-fit items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-xl">
-                      ðŸ“‹
+                      📋
                     </div>
 
                     <div>
@@ -1131,8 +1131,8 @@ function AdminDashboard() {
                         className="rounded-2xl border border-white/30 bg-white px-5 py-3.5 text-sm font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
                       >
                         {showAllComplaints
-                          ? "â† Show Recent"
-                          : "View All â†’"}
+                          ? "← Show Recent"
+                          : "View All →"}
                       </button>
                     )}
                 </div>
@@ -1148,7 +1148,7 @@ function AdminDashboard() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="relative w-full lg:max-w-xl">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg">
-                    ðŸ”
+                    🔍
                   </span>
 
                   <input
@@ -1167,11 +1167,11 @@ function AdminDashboard() {
 
                 <div className="flex flex-wrap gap-2">
                   {[
-                    { name: "All", icon: "ðŸ“‹" },
-                    { name: "Pending", icon: "â³" },
-                    { name: "Assigned", icon: "ðŸ‘¨â€ðŸ’¼" },
-                    { name: "In Progress", icon: "ðŸ”§" },
-                    { name: "Resolved", icon: "âœ…" },
+                    { name: "All", icon: "📋" },
+                    { name: "Pending", icon: "⏳" },
+                    { name: "Assigned", icon: "👨‍💼" },
+                    { name: "In Progress", icon: "🔧" },
+                    { name: "Resolved", icon: "✅" },
                   ].map((filter) => (
                     <button
                       key={filter.name}
@@ -1207,8 +1207,8 @@ function AdminDashboard() {
                   }`}
               >
                 {searchTerm || statusFilter !== "All"
-                  ? "ðŸ”Ž"
-                  : "ðŸ“‹"}
+                  ? "🔎"
+                  : "📋"}
               </div>
 
               <h3 className={`mt-5 text-xl font-bold ${darkMode ? "text-white" : "text-slate-800"}`}>
@@ -1245,7 +1245,7 @@ function AdminDashboard() {
                   <div className="mb-4 flex items-center justify-between">
                     <div>
                       <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                        ðŸŸ¡ Pending Complaints
+                        🟡 Pending Complaints
                       </h2>
 
                       <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -1266,7 +1266,7 @@ function AdminDashboard() {
                 <div className="mb-4 mt-10 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                      ðŸ”µ Active Complaints
+                      🔵 Active Complaints
                     </h2>
 
                     <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -1286,7 +1286,7 @@ function AdminDashboard() {
                 <div className="mb-4 mt-10 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                      ðŸŸ¢ Resolved Complaints
+                      🟢 Resolved Complaints
                     </h2>
 
                     <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -1341,7 +1341,7 @@ function AdminDashboard() {
                                   : "bg-indigo-50 dark:bg-indigo-950/50"
                               }`}
                           >
-                            ðŸ› ï¸
+                            🛠️
                           </div>
 
                           <div>
@@ -1351,7 +1351,7 @@ function AdminDashboard() {
                               </span>
 
                               <span className="text-xs text-slate-400 dark:text-slate-500">
-                                â€¢ #{complaint._id?.slice(-6)}
+                                • #{complaint._id?.slice(-6)}
                               </span>
                             </div>
 
@@ -1378,16 +1378,16 @@ function AdminDashboard() {
                             )}`}
                           >
                             {complaint.status === "Resolved" &&
-                              "âœ“ "}
+                              "✓ "}
 
                             {complaint.status === "In Progress" &&
-                              "âš™ "}
+                              "⚙ "}
 
                             {complaint.status === "Assigned" &&
-                              "ðŸ‘¨â€ðŸ’¼ "}
+                              "👨‍💼 "}
 
                             {complaint.status === "Pending" &&
-                              "â³ "}
+                              "⏳ "}
 
                             {complaint.status}
                           </span>
@@ -1397,7 +1397,7 @@ function AdminDashboard() {
                               complaint.priority
                             )}`}
                           >
-                            âš¡ {complaint.priority}
+                            ⚡ {complaint.priority}
                           </span>
                         </div>
                       </div>
@@ -1414,7 +1414,7 @@ function AdminDashboard() {
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition group-hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-800/60 dark:group-hover:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
                                 <span className="text-base">
-                                  ðŸ“
+                                  📍
                                 </span>
                                 Location
                               </div>
@@ -1433,7 +1433,7 @@ function AdminDashboard() {
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition group-hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-800/60 dark:group-hover:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
                                 <span className="text-base">
-                                  ðŸ‘¨â€ðŸŽ“
+                                  👨‍🎓
                                 </span>
                                 Student
                               </div>
@@ -1444,7 +1444,7 @@ function AdminDashboard() {
                               </p>
 
                               <p className="mt-1 truncate text-sm font-bold text-indigo-600 dark:text-indigo-400">
-                                ðŸŽ“{" "}
+                                🎓{" "}
                                 {complaint.user
                                   ?.enrollmentNumber ||
                                   "No enrollment number"}
@@ -1457,21 +1457,21 @@ function AdminDashboard() {
 
                               {complaint.mobileNumber && (
                                 <p className="mt-1 truncate text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                                  ðŸ“ž {complaint.mobileNumber}
+                                  📞 {complaint.mobileNumber}
                                 </p>
                               )}
 
                               <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
                                 {complaint.user?.department ||
                                   "No department"}
-                                {" â€¢ "}
+                                {" • "}
                                 {complaint.user?.semester
                                   ? `Semester ${complaint.user.semester}`
                                   : "No semester"}
                               </p>
 
                               <p className="mt-1 text-sm font-bold text-slate-600 dark:text-slate-300">
-                                ðŸ«{" "}
+                                🏫{" "}
                                 {complaint.user?.classSection ||
                                   "No class"}
                               </p>
@@ -1482,7 +1482,7 @@ function AdminDashboard() {
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition group-hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-800/60 dark:group-hover:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
                                 <span className="text-base">
-                                  ðŸ‘¨â€ðŸ’¼
+                                  👨‍💼
                                 </span>
                                 Supervisor
                               </div>
@@ -1505,7 +1505,7 @@ function AdminDashboard() {
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition group-hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-800/60 dark:group-hover:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
                                 <span className="text-base">
-                                  âš¡
+                                  ⚡
                                 </span>
                                 Priority
                               </div>
@@ -1532,7 +1532,7 @@ function AdminDashboard() {
                           <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-800/60">
                             <div className="mb-2 flex items-center gap-2">
                               <span className="text-base">
-                                ðŸ“
+                                📝
                               </span>
 
                               <p className="text-lg font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
@@ -1550,7 +1550,7 @@ function AdminDashboard() {
                           <div className="mt-4 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-5 dark:border-slate-800 dark:bg-slate-800/40">
                             <div className="mb-5 flex items-center gap-3">
                               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg dark:bg-indigo-950/60">
-                                ðŸ•’
+                                🕒
                               </div>
 
                               <div>
@@ -1570,7 +1570,7 @@ function AdminDashboard() {
                               <div className="rounded-xl border border-transparent bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                                 <div className="flex items-center gap-2">
                                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
-                                    âœ“
+                                    ✓
                                   </div>
 
                                   <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -1585,7 +1585,7 @@ function AdminDashboard() {
                                 </p>
 
                                 <p className="mt-1 text-s font-semibold text-blue-600 dark:text-blue-400">
-                                  ðŸ•’{" "}
+                                  🕒{" "}
                                   {formatDateTime(
                                     complaint.createdAt
                                   )}
@@ -1599,7 +1599,7 @@ function AdminDashboard() {
                                   <>
                                     <div className="flex items-center gap-2">
                                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm text-orange-600 dark:bg-orange-950/60 dark:text-orange-400">
-                                        âœ“
+                                        ✓
                                       </div>
 
                                       <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -1617,7 +1617,7 @@ function AdminDashboard() {
                                     </p>
 
                                     <p className="mt-1 text-s font-semibold text-orange-600 dark:text-orange-400">
-                                      ðŸ•’{" "}
+                                      🕒{" "}
                                       {formatDateTime(
                                         complaint.assignedAt
                                       )}
@@ -1653,7 +1653,7 @@ function AdminDashboard() {
                                   <>
                                     <div className="flex items-center gap-2">
                                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
-                                        âœ“
+                                        ✓
                                       </div>
 
                                       <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -1666,7 +1666,7 @@ function AdminDashboard() {
                                     </p>
 
                                     <p className="mt-1 text-s font-semibold text-emerald-600 dark:text-emerald-400">
-                                      ðŸ•’{" "}
+                                      🕒{" "}
                                       {formatDateTime(
                                         complaint.resolvedAt
                                       )}
@@ -1705,7 +1705,7 @@ function AdminDashboard() {
                                 {complaint.image && (
                                   <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
                                     <div className="mb-3 flex items-center gap-2">
-                                      <span>ðŸ“·</span>
+                                      <span>📷</span>
 
                                       <p className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                                         Problem Photo
@@ -1723,7 +1723,7 @@ function AdminDashboard() {
                                 {complaint.completionImage && (
                                   <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/30">
                                     <div className="mb-3 flex items-center gap-2">
-                                      <span>âœ…</span>
+                                      <span>✅</span>
 
                                       <p className="text-xs font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                                         Completion Proof
@@ -1739,7 +1739,7 @@ function AdminDashboard() {
                                     />
 
                                     <p className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                                      âœ“ Technician uploaded completion proof
+                                      ✓ Technician uploaded completion proof
                                     </p>
                                   </div>
                                 )}
@@ -1752,7 +1752,7 @@ function AdminDashboard() {
                             <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/50 p-5 dark:border-amber-900/40 dark:bg-amber-950/20">
                               <div className="mb-4 flex items-center gap-3">
                                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-lg dark:bg-amber-950/60">
-                                  â­
+                                  ⭐
                                 </div>
 
                                 <div>
@@ -1770,10 +1770,10 @@ function AdminDashboard() {
                                 <div className="rounded-xl border border-amber-100 bg-white p-4 dark:border-amber-900/40 dark:bg-slate-900">
                                   <div className="flex flex-wrap items-center gap-3">
                                     <div className="text-2xl tracking-wide">
-                                      {"â˜…".repeat(
+                                      {"★".repeat(
                                         complaint.feedbackRating
                                       )}
-                                      {"â˜†".repeat(
+                                      {"☆".repeat(
                                         5 -
                                         complaint.feedbackRating
                                       )}
@@ -1824,7 +1824,7 @@ function AdminDashboard() {
                           : "Read More"}
 
                         <span className="text-base">
-                          {isExpanded ? "â†‘" : "â†“"}
+                          {isExpanded ? "↑" : "↓"}
                         </span>
                       </button>
                     </div>
@@ -1840,7 +1840,7 @@ function AdminDashboard() {
                             <div className="flex-1">
                               <div className="mb-2 flex items-center gap-2">
                                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-950/60">
-                                  ðŸ‘¨â€ðŸ’¼
+                                  👨‍💼
                                 </div>
 
                                 <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -1878,7 +1878,7 @@ function AdminDashboard() {
 
                                   {getBlockSupervisors(complaint.block).map((supervisor) => (
                                     <option key={supervisor._id} value={supervisor._id}>
-                                      {supervisor.name} â€” Block {complaint.block}
+                                      {supervisor.name} — Block {complaint.block}
                                     </option>
                                   ))}
 
@@ -1939,7 +1939,7 @@ function AdminDashboard() {
                           ) : (
                             <div className="flex flex-1 items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
                               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-sm dark:bg-slate-800">
-                                âœ…
+                                ✅
                               </div>
 
                               <div>
@@ -1964,7 +1964,7 @@ function AdminDashboard() {
                             }
                             className="rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700 hover:shadow-lg active:scale-[0.98]"
                           >
-                            ðŸ—‘ï¸ Delete Complaint
+                            🗑️ Delete Complaint
                           </button>
                         </div>
                       </div>
@@ -1981,7 +1981,7 @@ function AdminDashboard() {
         <section className="mx-auto max-w-7xl px-6 pb-10">
           <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-6 dark:border-indigo-900/40 dark:bg-indigo-950/30">
             <div className="flex gap-4">
-              <div className="text-2xl">ðŸ’¡</div>
+              <div className="text-2xl">💡</div>
 
               <div>
                 <h3 className="font-bold text-indigo-900 dark:text-indigo-200">
@@ -2016,11 +2016,11 @@ function AdminDashboard() {
 
               <div className="text-sm text-slate-500 dark:text-slate-400">
                 <p>
-                  Smart Campus â€¢ Faster Resolution â€¢ Better Management
+                  Smart Campus • Faster Resolution • Better Management
                 </p>
 
                 <p className="mt-1">
-                  Â© 2026 Medi-Caps University
+                  © 2026 Medi-Caps University
                 </p>
               </div>
             </div>
@@ -2039,4 +2039,3 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -412,7 +412,7 @@ function Login() {
       {/* BOTTOM BRANDING */}
       <div className="absolute bottom-4 left-0 right-0 z-10 px-4 text-center">
         <p className="text-[10px] font-medium tracking-[0.2em] text-white/80 sm:text-xs">
-          SMART CAMPUS â€¢ FASTER RESOLUTION â€¢ BETTER MANAGEMENT
+          SMART CAMPUS • FASTER RESOLUTION • BETTER MANAGEMENT
         </p>
       </div>
 
@@ -421,4 +421,3 @@ function Login() {
 }
 
 export default Login;
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useNavigate } from "@/lib/router";
 
@@ -28,7 +28,7 @@ function LogoutModal({ isOpen, onClose }) {
         {/* Top Illustration */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-700 px-6 py-8 text-center">
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white/15 text-5xl shadow-inner backdrop-blur-sm">
-            ðŸ‘‹
+            👋
           </div>
         </div>
 

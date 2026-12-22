@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import {
@@ -427,7 +427,7 @@ const AdminNotifications = () => {
                       : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   }`}
                 >
-                  â† Notifications
+                  ← Notifications
                 </button>
               </div>
             </div>
@@ -571,7 +571,7 @@ const AdminNotifications = () => {
                         <div>
                           <p className={`text-xs ${mutedText}`}>Complaint ID</p>
                           <p className="mt-1 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                            #{complaintId ? complaintId.toString().slice(-6).toUpperCase() : "â€”"}
+                            #{complaintId ? complaintId.toString().slice(-6).toUpperCase() : "—"}
                           </p>
                         </div>
                       </div>
@@ -1091,14 +1091,14 @@ const AdminNotifications = () => {
                               <MapPin size={13} />
                               {notification.complaint.category}
                               {notification.complaint.block
-                                ? ` â€¢ ${notification.complaint.block}`
+                                ? ` • ${notification.complaint.block}`
                                 : ""}
                             </span>
                           )}
                         </div>
 
                         <p className="mt-2 text-xs font-semibold text-indigo-500 hover:text-indigo-600">
-                          View Details â†’
+                          View Details →
                         </p>
                       </button>
 
@@ -1145,5 +1145,4 @@ const AdminNotifications = () => {
 };
 
 export default AdminNotifications;
-
 

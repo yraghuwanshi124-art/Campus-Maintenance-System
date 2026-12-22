@@ -20,39 +20,38 @@ if (!process.env.VERCEL) {
 const app = express();
 
   const allowedOrigins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://campus-maintainace-system.vercel.app",
     "https://ch9sf5lg-5173.inc1.devtunnels.ms",
   ];
 
-  const corsOptions = {
-    origin: function (origin, callback) {
-      // Allow requests without an origin (Postman, server-to-server)
-      if (!origin) {
-        return callback(null, true);
-      }
+  app.use(
+    cors((req, callback) => {
+      const origin = req.header("Origin");
+      const host = req.header("Host");
 
-      // Allow configured frontend origins
       if (
+        !origin ||
+        (host && (origin === `http://${host}` || origin === `https://${host}`)) ||
         allowedOrigins.includes(origin) ||
         origin.endsWith(".vercel.app") ||
         origin.endsWith(".onrender.com")
       ) {
-        return callback(null, true);
+        return callback(null, {
+          origin: true,
+          methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+          allowedHeaders: ["Content-Type", "Authorization"],
+          credentials: true,
+        });
       }
 
       console.error("Blocked CORS origin:", origin);
       return callback(new Error("Not allowed by CORS"));
-    },
-
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  };
-
-
-  app.use(cors(corsOptions));
+    })
+  );
   app.use(express.json());
 
   app.use(async (req, res, next) => {

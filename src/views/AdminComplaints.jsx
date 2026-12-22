@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -283,7 +283,7 @@ function AdminComplaints() {
   // ================= DATE FORMAT =================
 
   const formatDateTime = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleString("en-IN", {
       day: "2-digit",
@@ -458,7 +458,7 @@ function AdminComplaints() {
               <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="text-white">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-                    ðŸ› ï¸ Complaint Management
+                    🛠️ Complaint Management
                   </div>
 
                   <h1 className="text-2xl font-extrabold sm:text-3xl">
@@ -473,7 +473,7 @@ function AdminComplaints() {
 
                 <div className="flex w-fit items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-xl dark:bg-slate-800">
-                    ðŸ“‹
+                    📋
                   </div>
 
                   <div>
@@ -495,7 +495,7 @@ function AdminComplaints() {
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="relative w-full lg:max-w-xl">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg">
-                    ðŸ”
+                    🔍
                   </span>
 
                   <input
@@ -514,14 +514,14 @@ function AdminComplaints() {
 
                 <div className="flex flex-wrap gap-2">
                   {[
-                    { name: "All", icon: "ðŸ“‹" },
-                    { name: "Pending", icon: "â³" },
-                    { name: "Assigned", icon: "ðŸ‘¨â€ðŸ’¼" },
+                    { name: "All", icon: "📋" },
+                    { name: "Pending", icon: "⏳" },
+                    { name: "Assigned", icon: "👨‍💼" },
                     {
                       name: "In Progress",
-                      icon: "ðŸ”§",
+                      icon: "🔧",
                     },
-                    { name: "Resolved", icon: "âœ…" },
+                    { name: "Resolved", icon: "✅" },
                   ].map((filter) => (
                     <button
                       key={filter.name}
@@ -584,8 +584,8 @@ function AdminComplaints() {
                   }`}
               >
                 {searchTerm || statusFilter !== "All"
-                  ? "ðŸ”Ž"
-                  : "ðŸ“‹"}
+                  ? "🔎"
+                  : "📋"}
               </div>
 
               <h3 className={`mt-5 text-xl font-bold ${darkMode ? "text-white" : "text-slate-800"}`}>
@@ -622,7 +622,7 @@ function AdminComplaints() {
                   <div className="mb-4 flex items-center justify-between">
                     <div>
                       <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                        ðŸŸ¡ Pending Complaints
+                        🟡 Pending Complaints
                       </h2>
 
                       <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -643,7 +643,7 @@ function AdminComplaints() {
                 <div className="mb-4 mt-10 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                      ðŸ”µ Active Complaints
+                      🔵 Active Complaints
                     </h2>
 
                     <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -663,7 +663,7 @@ function AdminComplaints() {
                 <div className="mb-4 mt-10 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-800 dark:text-white">
-                      ðŸŸ¢ Resolved Complaints
+                      🟢 Resolved Complaints
                     </h2>
 
                     <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -732,7 +732,7 @@ function AdminComplaints() {
                                     : "bg-indigo-50 dark:bg-indigo-950/40"
                               }`}
                           >
-                            ðŸ› ï¸
+                            🛠️
                           </div>
 
                           <div>
@@ -742,7 +742,7 @@ function AdminComplaints() {
                               </span>
 
                               <span className="text-xs text-slate-400">
-                                â€¢ #{complaint._id?.slice(-6)}
+                                • #{complaint._id?.slice(-6)}
                               </span>
                             </div>
 
@@ -767,10 +767,10 @@ function AdminComplaints() {
                               complaint.status
                             )}`}
                           >
-                            {complaint.status === "Resolved" && "âœ“ "}
-                            {complaint.status === "In Progress" && "âš™ "}
-                            {complaint.status === "Assigned" && "ðŸ‘¨â€ðŸ’¼ "}
-                            {complaint.status === "Pending" && "â³ "}
+                            {complaint.status === "Resolved" && "✓ "}
+                            {complaint.status === "In Progress" && "⚙ "}
+                            {complaint.status === "Assigned" && "👨‍💼 "}
+                            {complaint.status === "Pending" && "⏳ "}
                             {complaint.status}
                           </span>
 
@@ -779,7 +779,7 @@ function AdminComplaints() {
                               complaint.priority
                             )}`}
                           >
-                            âš¡ {complaint.priority || "Low"}
+                            ⚡ {complaint.priority || "Low"}
                           </span>
                         </div>
                       </div>
@@ -796,16 +796,16 @@ function AdminComplaints() {
 
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
-                                <span className="text-base">ðŸ“</span>
+                                <span className="text-base">📍</span>
                                 Location
                               </div>
 
                               <p className="mt-2 text-xl font-bold text-slate-700 dark:text-slate-100">
-                                {complaint.block || "â€”"}
+                                {complaint.block || "—"}
                               </p>
 
                               <p className="mt-0.5 font-semibold text-slate-500 dark:text-slate-400">
-                                Room {complaint.room || "â€”"}
+                                Room {complaint.room || "—"}
                               </p>
                             </div>
 
@@ -813,7 +813,7 @@ function AdminComplaints() {
 
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
-                                <span className="text-base">ðŸ‘¨â€ðŸŽ“</span>
+                                <span className="text-base">👨‍🎓</span>
                                 Student
                               </div>
 
@@ -822,7 +822,7 @@ function AdminComplaints() {
                               </p>
 
                               <p className="mt-1 truncate text-sm font-bold text-indigo-600 dark:text-indigo-400">
-                                ðŸŽ“ {complaint.user?.enrollmentNumber || "No enrollment number"}
+                                🎓 {complaint.user?.enrollmentNumber || "No enrollment number"}
                               </p>
 
                               <p className="mt-1 truncate text-sm font-semibold text-slate-500 dark:text-slate-400">
@@ -831,20 +831,20 @@ function AdminComplaints() {
 
                               {complaint.mobileNumber && (
                                 <p className="mt-1 truncate text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                                  ðŸ“ž {complaint.mobileNumber}
+                                  📞 {complaint.mobileNumber}
                                 </p>
                               )}
 
                               <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
                                 {complaint.user?.department || "No department"}
-                                {" â€¢ "}
+                                {" • "}
                                 {complaint.user?.semester
                                   ? `Semester ${complaint.user.semester}`
                                   : "No semester"}
                               </p>
 
                               <p className="mt-1 text-sm font-bold text-slate-600 dark:text-slate-300">
-                                ðŸ« {complaint.user?.classSection || "No class"}
+                                🏫 {complaint.user?.classSection || "No class"}
                               </p>
                             </div>
 
@@ -852,7 +852,7 @@ function AdminComplaints() {
 
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
-                                <span className="text-base">ðŸ‘¨â€ðŸ’¼</span>
+                                <span className="text-base">👨‍💼</span>
                                 Supervisor
                               </div>
 
@@ -871,7 +871,7 @@ function AdminComplaints() {
 
                             <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
-                                <span className="text-base">âš¡</span>
+                                <span className="text-base">⚡</span>
                                 Priority
                               </div>
 
@@ -889,7 +889,7 @@ function AdminComplaints() {
 
                           <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800">
                             <div className="mb-2 flex items-center gap-2">
-                              <span className="text-base">ðŸ“</span>
+                              <span className="text-base">📝</span>
 
                               <p className="text-sm font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
                                 Problem Description
@@ -906,7 +906,7 @@ function AdminComplaints() {
                           <div className="mt-4 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-5 dark:border-indigo-800 dark:bg-indigo-950/30">
                             <div className="mb-5 flex items-center gap-3">
                               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg dark:bg-indigo-900">
-                                ðŸ•’
+                                🕒
                               </div>
 
                               <div>
@@ -927,7 +927,7 @@ function AdminComplaints() {
                               <div className="rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800">
                                 <div className="flex items-center gap-2">
                                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-sm text-blue-600">
-                                    âœ“
+                                    ✓
                                   </div>
 
                                   <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -940,7 +940,7 @@ function AdminComplaints() {
                                 </p>
 
                                 <p className="mt-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                                  ðŸ•’ {formatDateTime(complaint.createdAt)}
+                                  🕒 {formatDateTime(complaint.createdAt)}
                                 </p>
                               </div>
 
@@ -951,7 +951,7 @@ function AdminComplaints() {
                                   <>
                                     <div className="flex items-center gap-2">
                                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-sm text-orange-600">
-                                        âœ“
+                                        ✓
                                       </div>
 
                                       <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -967,7 +967,7 @@ function AdminComplaints() {
                                     </p>
 
                                     <p className="mt-1 text-xs font-semibold text-orange-600 dark:text-orange-400">
-                                      ðŸ•’ {formatDateTime(complaint.assignedAt)}
+                                      🕒 {formatDateTime(complaint.assignedAt)}
                                     </p>
                                   </>
                                 ) : (
@@ -1000,7 +1000,7 @@ function AdminComplaints() {
                                   <>
                                     <div className="flex items-center gap-2">
                                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-sm text-emerald-600">
-                                        âœ“
+                                        ✓
                                       </div>
 
                                       <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -1013,7 +1013,7 @@ function AdminComplaints() {
                                     </p>
 
                                     <p className="mt-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                                      ðŸ•’ {formatDateTime(complaint.resolvedAt)}
+                                      🕒 {formatDateTime(complaint.resolvedAt)}
                                     </p>
                                   </>
                                 ) : (
@@ -1049,7 +1049,7 @@ function AdminComplaints() {
                               {complaint.image && (
                                 <div className="overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
                                   <div className="mb-3 flex items-center gap-2">
-                                    <span>ðŸ“·</span>
+                                    <span>📷</span>
 
                                     <p className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300">
                                       Problem Photo
@@ -1067,7 +1067,7 @@ function AdminComplaints() {
                               {complaint.completionImage && (
                                 <div className="overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30">
                                   <div className="mb-3 flex items-center gap-2">
-                                    <span>âœ…</span>
+                                    <span>✅</span>
 
                                     <p className="text-xs font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                                       Completion Proof
@@ -1081,7 +1081,7 @@ function AdminComplaints() {
                                   />
 
                                   <p className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                                    âœ“ Technician uploaded completion proof
+                                    ✓ Technician uploaded completion proof
                                   </p>
                                 </div>
                               )}
@@ -1102,7 +1102,7 @@ function AdminComplaints() {
                         {isExpanded ? "Show Less" : "Read More"}
 
                         <span className="text-base">
-                          {isExpanded ? "â†‘" : "â†“"}
+                          {isExpanded ? "↑" : "↓"}
                         </span>
                       </button>
                     </div>
@@ -1119,7 +1119,7 @@ function AdminComplaints() {
                             <div className="flex-1">
                               <div className="mb-2 flex items-center gap-2">
                                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900">
-                                  ðŸ‘¨â€ðŸ’¼
+                                  👨‍💼
                                 </div>
 
                                 <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -1180,7 +1180,7 @@ function AdminComplaints() {
                                   }
                                   className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
                                 >
-                                  ðŸ‘¨â€ðŸ’¼{" "}
+                                  👨‍💼{" "}
                                   {supervisorId
                                     ? "Reassign Supervisor"
                                     : "Assign Supervisor"}
@@ -1197,7 +1197,7 @@ function AdminComplaints() {
                           ) : (
                             <div className="flex flex-1 items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30">
                               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-sm dark:bg-slate-800">
-                                âœ…
+                                ✅
                               </div>
 
                               <div>
@@ -1219,7 +1219,7 @@ function AdminComplaints() {
     onClick={() => markComplaintAsFake(complaint._id)}
     className="rounded-xl border border-red-200 bg-red-50 px-6 py-3.5 text-sm font-bold text-red-700 shadow-sm transition hover:bg-red-600 hover:text-white hover:shadow-lg active:scale-[0.98] dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-600 dark:hover:text-white"
   >
-    âš ï¸ Mark as Fake
+    ⚠️ Mark as Fake
   </button>
 
 
@@ -1229,7 +1229,7 @@ function AdminComplaints() {
                             onClick={() => deleteComplaint(complaint._id)}
                             className="rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700 hover:shadow-lg active:scale-[0.98]"
                           >
-                            ðŸ—‘ï¸ Delete Complaint
+                            🗑️ Delete Complaint
                           </button>
                         </div>
                       </div>
@@ -1254,7 +1254,7 @@ function AdminComplaints() {
               }`}
           >
             <div className="flex gap-4">
-              <div className="text-2xl">ðŸ’¡</div>
+              <div className="text-2xl">💡</div>
 
               <div>
                 <h3
@@ -1309,12 +1309,12 @@ function AdminComplaints() {
                   }`}
               >
                 <p>
-                  Smart Campus â€¢ Faster Resolution â€¢ Better
+                  Smart Campus • Faster Resolution • Better
                   Management
                 </p>
 
                 <p className="mt-1">
-                  Â© 2026 Medi-Caps University
+                  © 2026 Medi-Caps University
                 </p>
               </div>
             </div>
@@ -1333,4 +1333,3 @@ function AdminComplaints() {
 }
 
 export default AdminComplaints;
-

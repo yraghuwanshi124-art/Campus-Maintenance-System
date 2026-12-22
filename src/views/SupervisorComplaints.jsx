@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useMemo, useState } from "react";
@@ -629,7 +629,7 @@ awaitingVerification: complaints.filter(
                 onClick={() => setErrorMessage("")}
                 className="font-bold"
               >
-                Ã—
+                ×
               </button>
             </div>
           )}
@@ -716,7 +716,7 @@ awaitingVerification: complaints.filter(
             </div>
           ) : filteredComplaints.length === 0 ? (
             <div className={`rounded-xl border p-12 text-center ${surface}`}>
-              <div className="mb-3 text-4xl">ðŸ“‹</div>
+              <div className="mb-3 text-4xl">📋</div>
               <h3 className={`text-lg font-bold ${headingText}`}>
                 No Complaints Found
               </h3>
@@ -769,7 +769,7 @@ awaitingVerification: complaints.filter(
                   complaint.room,
                 ]
                   .filter(Boolean)
-                  .join(" Â· ");
+                  .join(" · ");
 
                 const timelineEvents = [
                   {
@@ -979,7 +979,7 @@ awaitingVerification: complaints.filter(
                                           technician.fullName ||
                                           "Technician"}
                                         {technician.specialization
-                                          ? ` â€” ${technician.specialization}`
+                                          ? ` — ${technician.specialization}`
                                           : ""}
                                       </option>
                                     ))}
@@ -1231,7 +1231,7 @@ awaitingVerification: complaints.filter(
                           onClick={() => toggleComplaint(id)}
                           className="inline-flex items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-6 py-2.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300 dark:hover:bg-indigo-500/20"
                         >
-                          {isExpanded ? "Show Less â†‘" : "View More Details â†“"}
+                          {isExpanded ? "Show Less ↑" : "View More Details ↓"}
                         </button>
                       </div>
                     </div>
@@ -1254,7 +1254,7 @@ awaitingVerification: complaints.filter(
               onClick={() => setPreviewImage(null)}
               className="absolute -right-3 -top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl font-bold text-slate-900 shadow-lg"
             >
-              Ã—
+              ×
             </button>
 
             <img
@@ -1274,4 +1274,3 @@ awaitingVerification: complaints.filter(
     </div>
   );
 }
-

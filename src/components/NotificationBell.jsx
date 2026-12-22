@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useRef, useState } from "react";
@@ -262,4 +262,3 @@ function NotificationBell({ role = "student" }) {
 }
 
 export default NotificationBell;
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { NavLink } from "@/lib/router";
@@ -13,37 +13,37 @@ const menuItems = [
   {
     name: "Dashboard",
     path: "/admin",
-    icon: "âŒ‚",
+    icon: "⌂",
   },
   {
     name: "AI Chatbot",
     path: "/admin/ai-chatbot",
-    icon: "ðŸ¤–",
+    icon: "🤖",
   },
   {
     name: "Monthly Reports",
     path: "/admin/monthly-report",
-    icon: "â–¥",
+    icon: "▥",
   },
   {
     name: "All Complaints",
     path: "/admin/complaints",
-    icon: "â–¤",
+    icon: "▤",
   },
   {
   name: "Fake Complaints",
   path: "/admin/fake-complaints",
-  icon: "âš ï¸",
+  icon: "⚠️",
 },
   {
     name: "Supervisor Management",
     path: "/admin/supervisors",
-    icon: "ðŸ‘¨â€ðŸ’¼",
+    icon: "👨‍💼",
   },
   {
     name: "Settings",
     path: "/admin/settings",
-    icon: "âš™",
+    icon: "⚙",
   },
 ];
 
@@ -62,7 +62,7 @@ const menuItems = [
         } ${isOpen ? "left-[270px]" : "left-5"}`}
         aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
-        {isOpen ? "â€¹" : "â˜°"}
+        {isOpen ? "‹" : "☰"}
       </button>
 
       {/* ================= MOBILE OVERLAY ================= */}
@@ -290,7 +290,7 @@ const menuItems = [
                   : "bg-slate-100 text-slate-600"
               }`}
             >
-              {darkMode ? "â˜€" : "â˜¾"}
+              {darkMode ? "☀" : "☾"}
             </span>
 
             {isOpen && (
@@ -322,7 +322,7 @@ const menuItems = [
                   : "bg-slate-50 text-slate-500 group-hover:bg-red-100 group-hover:text-red-600"
               }`}
             >
-              â†ª
+              ↪
             </span>
 
             {isOpen && (
@@ -338,4 +338,3 @@ const menuItems = [
 }
 
 export default AdminSidebar;
-

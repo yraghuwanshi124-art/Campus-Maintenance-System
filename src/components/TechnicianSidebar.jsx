@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useState } from "react";
@@ -16,11 +16,11 @@ function TechnicianSidebar({
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const menuItems = [
-    { name: "Dashboard", filter: "All", icon: "âŒ‚", dashboard: true },
-    { name: "My Assigned Tasks", filter: "All", icon: "â–¤" },
-    { name: "Pending Work", filter: "Assigned", icon: "â—·" },
-    { name: "In Progress", filter: "In Progress", icon: "âš™" },
-    { name: "Completed Work", filter: "Resolved", icon: "âœ“" },
+    { name: "Dashboard", filter: "All", icon: "⌂", dashboard: true },
+    { name: "My Assigned Tasks", filter: "All", icon: "▤" },
+    { name: "Pending Work", filter: "Assigned", icon: "◷" },
+    { name: "In Progress", filter: "In Progress", icon: "⚙" },
+    { name: "Completed Work", filter: "Resolved", icon: "✓" },
   ];
 
   const handleFilter = (filter) => {
@@ -55,7 +55,7 @@ function TechnicianSidebar({
         } ${isOpen ? "left-[270px]" : "left-5"}`}
         aria-label="Toggle sidebar"
       >
-        {isOpen ? "â€¹" : "â˜°"}
+        {isOpen ? "‹" : "☰"}
       </button>
 
       {/* Mobile Overlay */}
@@ -259,7 +259,7 @@ function TechnicianSidebar({
                   : "bg-slate-100 text-slate-600"
               }`}
             >
-              {darkMode ? "â˜€" : "â˜¾"}
+              {darkMode ? "☀" : "☾"}
             </span>
 
             {isOpen && (
@@ -281,7 +281,7 @@ function TechnicianSidebar({
             } ${isOpen ? "gap-4 px-4 py-3" : "justify-center px-2 py-3"}`}
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-base font-bold text-slate-500 group-hover:bg-red-100 group-hover:text-red-600">
-              â†ª
+              ↪
             </span>
 
             {isOpen && (
@@ -295,4 +295,3 @@ function TechnicianSidebar({
 }
 
 export default TechnicianSidebar;
-

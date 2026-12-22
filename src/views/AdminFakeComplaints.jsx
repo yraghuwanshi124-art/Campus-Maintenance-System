@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -49,7 +49,7 @@ function AdminFakeComplaints() {
 
   // DATE FORMAT
   const formatDateTime = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleString("en-IN", {
       day: "2-digit",
@@ -165,7 +165,7 @@ function AdminFakeComplaints() {
 
                 <div className="text-white">
                   <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider">
-                    âš ï¸ Administration Monitoring
+                    ⚠️ Administration Monitoring
                   </div>
 
                   <h1 className="text-2xl font-extrabold sm:text-3xl">
@@ -180,7 +180,7 @@ function AdminFakeComplaints() {
 
                 <div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-2xl">
-                    ðŸš«
+                    🚫
                   </div>
 
                   <div>
@@ -200,7 +200,7 @@ function AdminFakeComplaints() {
 
               <div className="relative w-full sm:max-w-xl">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2">
-                  ðŸ”
+                  🔍
                 </span>
 
                 <input
@@ -217,7 +217,7 @@ function AdminFakeComplaints() {
                 disabled={loading}
                 className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50"
               >
-                â†» {loading ? "Refreshing..." : "Refresh Records"}
+                ↻ {loading ? "Refreshing..." : "Refresh Records"}
               </button>
             </div>
           </div>
@@ -236,7 +236,7 @@ function AdminFakeComplaints() {
           {!loading && error && (
             <div className="rounded-3xl border border-red-200 bg-red-50 p-8 text-center dark:border-red-900 dark:bg-red-950/30">
               <p className="text-lg font-bold text-red-700 dark:text-red-300">
-                âš ï¸ {error}
+                ⚠️ {error}
               </p>
               <button
                 onClick={fetchFakeComplaints}
@@ -251,7 +251,7 @@ function AdminFakeComplaints() {
           {!loading && !error && filteredComplaints.length === 0 && (
             <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-14 text-center dark:border-slate-700 dark:bg-slate-900">
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-50 text-4xl dark:bg-red-950/40">
-                {searchTerm ? "ðŸ”Ž" : "ðŸ›¡ï¸"}
+                {searchTerm ? "🔎" : "🛡️"}
               </div>
 
               <h3 className="mt-5 text-xl font-extrabold text-slate-800 dark:text-white">
@@ -291,7 +291,7 @@ function AdminFakeComplaints() {
 
                         <div className="flex gap-4">
                           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-2xl dark:bg-red-950/50">
-                            ðŸš«
+                            🚫
                           </div>
 
                           <div>
@@ -320,7 +320,7 @@ function AdminFakeComplaints() {
 
                         <div className="flex flex-wrap gap-2">
                           <span className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-bold text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300">
-                            âš ï¸ Marked Fake
+                            ⚠️ Marked Fake
                           </span>
 
                           <span className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -349,10 +349,10 @@ function AdminFakeComplaints() {
                             Location
                           </p>
                           <p className="mt-2 font-bold text-slate-800 dark:text-white">
-                            Block {complaint.block || "â€”"}
+                            Block {complaint.block || "—"}
                           </p>
                           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            Room {complaint.room || "â€”"}
+                            Room {complaint.room || "—"}
                           </p>
                         </div>
 
@@ -382,7 +382,7 @@ function AdminFakeComplaints() {
                           {/* STUDENT INFORMATION */}
                           <div className="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-5 dark:border-indigo-900 dark:bg-indigo-950/20">
                             <h4 className="mb-4 font-extrabold text-slate-800 dark:text-white">
-                              ðŸ‘¨â€ðŸŽ“ Complete Student Information
+                              👨‍🎓 Complete Student Information
                             </h4>
 
                             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -410,7 +410,7 @@ function AdminFakeComplaints() {
                           {/* COMPLAINT INFORMATION */}
                           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800">
                             <h4 className="mb-4 font-extrabold text-slate-800 dark:text-white">
-                              ðŸ“ Complaint Information
+                              📝 Complaint Information
                             </h4>
 
                             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -428,7 +428,7 @@ function AdminFakeComplaints() {
                                   Category
                                 </p>
                                 <p className="mt-1 font-semibold text-slate-700 dark:text-slate-200">
-                                  {complaint.category || "â€”"}
+                                  {complaint.category || "—"}
                                 </p>
                               </div>
 
@@ -446,7 +446,7 @@ function AdminFakeComplaints() {
                                   Block
                                 </p>
                                 <p className="mt-1 font-semibold text-slate-700 dark:text-slate-200">
-                                  {complaint.block || "â€”"}
+                                  {complaint.block || "—"}
                                 </p>
                               </div>
 
@@ -455,7 +455,7 @@ function AdminFakeComplaints() {
                                   Room
                                 </p>
                                 <p className="mt-1 font-semibold text-slate-700 dark:text-slate-200">
-                                  {complaint.room || "â€”"}
+                                  {complaint.room || "—"}
                                 </p>
                               </div>
 
@@ -464,7 +464,7 @@ function AdminFakeComplaints() {
                                   Current Status
                                 </p>
                                 <p className="mt-1 font-semibold text-slate-700 dark:text-slate-200">
-                                  {complaint.status || "â€”"}
+                                  {complaint.status || "—"}
                                 </p>
                               </div>
                             </div>
@@ -482,7 +482,7 @@ function AdminFakeComplaints() {
                           {/* ADMIN INFORMATION */}
                           <div className="rounded-2xl border border-red-100 bg-red-50/60 p-5 dark:border-red-900 dark:bg-red-950/20">
                             <h4 className="mb-3 font-extrabold text-red-800 dark:text-red-300">
-                              ðŸ›¡ï¸ Administration Verification
+                              🛡️ Administration Verification
                             </h4>
 
                             <p className="text-sm text-slate-600 dark:text-slate-300">
@@ -507,7 +507,7 @@ function AdminFakeComplaints() {
                               {complaint.image && (
                                 <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
                                   <p className="mb-3 text-sm font-bold text-slate-700 dark:text-slate-200">
-                                    ðŸ“· Original Complaint Photo
+                                    📷 Original Complaint Photo
                                   </p>
                                   <img
                                     src={complaint.image}
@@ -520,7 +520,7 @@ function AdminFakeComplaints() {
                               {complaint.completionImage && (
                                 <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
                                   <p className="mb-3 text-sm font-bold text-slate-700 dark:text-slate-200">
-                                    âœ… Completion Photo
+                                    ✅ Completion Photo
                                   </p>
                                   <img
                                     src={complaint.completionImage}
@@ -541,7 +541,7 @@ function AdminFakeComplaints() {
                         onClick={() => toggleComplaint(complaint._id)}
                         className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-5 py-3 text-sm font-bold text-indigo-600 transition hover:bg-indigo-50 dark:border-slate-600 dark:bg-slate-800 dark:text-indigo-300 dark:hover:bg-slate-700"
                       >
-                        {isExpanded ? "Show Less â†‘" : "View Complete Record â†“"}
+                        {isExpanded ? "Show Less ↑" : "View Complete Record ↓"}
                       </button>
                     </div>
                   </div>
@@ -564,7 +564,7 @@ function AdminFakeComplaints() {
             </div>
 
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Smart Campus â€¢ Faster Resolution â€¢ Better Management
+              Smart Campus • Faster Resolution • Better Management
             </p>
           </div>
         </footer>
@@ -580,4 +580,3 @@ function AdminFakeComplaints() {
 }
 
 export default AdminFakeComplaints;
-

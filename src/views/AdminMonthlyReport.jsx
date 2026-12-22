@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
@@ -75,7 +75,7 @@ function AdminMonthlyReport() {
   });
 
   const formatDate = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -85,7 +85,7 @@ function AdminMonthlyReport() {
   };
 
   const formatDateTime = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -143,7 +143,7 @@ function AdminMonthlyReport() {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
     doc.text(
-      "CAMPUSFIX  â€¢  CAMPUS MAINTENANCE MANAGEMENT SYSTEM",
+      "CAMPUSFIX  •  CAMPUS MAINTENANCE MANAGEMENT SYSTEM",
       14,
       12.5
     );
@@ -194,7 +194,7 @@ function AdminMonthlyReport() {
 
     /*
      * ------------------------------------------------
-     * PAGE 1 â€” EXECUTIVE SUMMARY
+     * PAGE 1 — EXECUTIVE SUMMARY
      * ------------------------------------------------
      */
 
@@ -529,7 +529,7 @@ function AdminMonthlyReport() {
 
         /*
      * ------------------------------------------------
-     * PAGE 2 â€” DETAILED COMPLAINT REGISTER
+     * PAGE 2 — DETAILED COMPLAINT REGISTER
      * ------------------------------------------------
      */
 
@@ -589,15 +589,15 @@ function AdminMonthlyReport() {
       const tableData = monthlyComplaints.map(
         (complaint, index) => [
           index + 1,
-          complaint.category || "â€”",
-          `${complaint.block || "â€”"}${
+          complaint.category || "—",
+          `${complaint.block || "—"}${
             complaint.room
               ? ` / Room ${complaint.room}`
               : ""
           }`,
-          complaint.user?.name || "â€”",
-          complaint.status || "â€”",
-          complaint.priority || "â€”",
+          complaint.user?.name || "—",
+          complaint.status || "—",
+          complaint.priority || "—",
           formatDate(complaint.createdAt),
           formatDate(complaint.assignedAt),
           formatDate(complaint.resolvedAt),
@@ -826,11 +826,11 @@ function AdminMonthlyReport() {
   const tableCellText = darkMode ? "text-slate-300" : "text-slate-600";
 
   const statCards = [
-    { label: "Total complaints", value: monthlyTotal, accent: "indigo", icon: "â–¤", note: "Reported this month" },
-    { label: "Resolved", value: monthlyResolved, accent: "emerald", icon: "âœ“", note: "Successfully closed" },
-    { label: "Pending", value: monthlyPending, accent: "blue", icon: "â—·", note: "Awaiting action" },
-    { label: "Assigned", value: monthlyAssigned, accent: "orange", icon: "â†—", note: "Assigned to staff" },
-    { label: "In progress", value: monthlyInProgress, accent: "purple", icon: "âŸ³", note: "Currently being handled" },
+    { label: "Total complaints", value: monthlyTotal, accent: "indigo", icon: "▤", note: "Reported this month" },
+    { label: "Resolved", value: monthlyResolved, accent: "emerald", icon: "✓", note: "Successfully closed" },
+    { label: "Pending", value: monthlyPending, accent: "blue", icon: "◷", note: "Awaiting action" },
+    { label: "Assigned", value: monthlyAssigned, accent: "orange", icon: "↗", note: "Assigned to staff" },
+    { label: "In progress", value: monthlyInProgress, accent: "purple", icon: "⟳", note: "Currently being handled" },
   ];
 
   const accentStyles = {
@@ -859,7 +859,7 @@ function AdminMonthlyReport() {
           <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className={`mb-1 text-xs font-bold uppercase tracking-[0.2em] ${darkMode ? "text-indigo-300" : "text-indigo-600"}`}>
-                CampusFix Â· Administration
+                CampusFix · Administration
               </div>
               <h1 className={`text-2xl font-black tracking-tight sm:text-3xl ${headingText}`}>
                 Monthly Reports
@@ -889,19 +889,19 @@ function AdminMonthlyReport() {
                   {currentMonthName}
                 </h2>
                 <p className={`mt-2 max-w-2xl text-sm leading-6 ${mutedText}`}>
-                  Review the monthâ€™s complaint activity, monitor resolution progress, and export an official university administration report.
+                  Review the month’s complaint activity, monitor resolution progress, and export an official university administration report.
                 </p>
                 <div className={`mt-5 flex flex-wrap gap-4 text-xs font-medium ${mutedText}`}>
-                  <span>â— {monthlyTotal} total records</span>
-                  <span>â— {monthlyResolved} resolved</span>
-                  <span>â— {activeComplaints} active cases</span>
+                  <span>● {monthlyTotal} total records</span>
+                  <span>● {monthlyResolved} resolved</span>
+                  <span>● {activeComplaints} active cases</span>
                 </div>
               </div>
               <button
                 onClick={downloadMonthlyPDF}
                 className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/30"
               >
-                <span className="text-lg">â†“</span>
+                <span className="text-lg">↓</span>
                 Download official PDF
               </button>
             </div>
@@ -949,7 +949,7 @@ function AdminMonthlyReport() {
 
             {monthlyComplaints.length === 0 ? (
               <div className="px-6 py-16 text-center">
-                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${darkMode ? "bg-slate-800 text-slate-400" : "bg-slate-100 text-slate-400"}`}>â–¤</div>
+                <div className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl ${darkMode ? "bg-slate-800 text-slate-400" : "bg-slate-100 text-slate-400"}`}>▤</div>
                 <h3 className={`mt-4 font-bold ${headingText}`}>No complaints this month</h3>
                 <p className={`mt-1 text-sm ${mutedText}`}>There are no complaint records for the current reporting period.</p>
               </div>
@@ -971,16 +971,16 @@ function AdminMonthlyReport() {
                       <tr key={complaint._id} className={`border-b transition-colors last:border-0 ${
                         darkMode ? "border-slate-800 hover:bg-slate-800/50" : "border-slate-100 hover:bg-slate-50"
                       }`}>
-                        <td className={`px-6 py-4 text-sm font-semibold ${headingText}`}>{complaint.category || "â€”"}</td>
+                        <td className={`px-6 py-4 text-sm font-semibold ${headingText}`}>{complaint.category || "—"}</td>
                         <td className={`px-6 py-4 text-sm ${tableCellText}`}>
-                          {complaint.block || "â€”"}{complaint.room ? ` Â· Room ${complaint.room}` : ""}
+                          {complaint.block || "—"}{complaint.room ? ` · Room ${complaint.room}` : ""}
                         </td>
-                        <td className={`px-6 py-4 text-sm ${tableCellText}`}>{complaint.user?.name || "â€”"}</td>
+                        <td className={`px-6 py-4 text-sm ${tableCellText}`}>{complaint.user?.name || "—"}</td>
                         <td className="px-6 py-4">
                           <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ring-1 ${
                             statusStyles[complaint.status] || (darkMode ? "bg-slate-800 text-slate-300 ring-slate-700" : "bg-slate-100 text-slate-600 ring-slate-200")
                           }`}>
-                            {complaint.status || "â€”"}
+                            {complaint.status || "—"}
                           </span>
                         </td>
                         <td className="px-6 py-4">
@@ -988,7 +988,7 @@ function AdminMonthlyReport() {
                             complaint.priority === "High" ? (darkMode ? "text-red-300" : "text-red-600")
                               : complaint.priority === "Medium" ? (darkMode ? "text-orange-300" : "text-orange-600")
                               : (darkMode ? "text-emerald-300" : "text-emerald-600")
-                          }`}>{complaint.priority || "â€”"}</span>
+                          }`}>{complaint.priority || "—"}</span>
                         </td>
                         <td className={`whitespace-nowrap px-6 py-4 text-sm ${mutedText}`}>{formatDate(complaint.createdAt)}</td>
                       </tr>
@@ -998,7 +998,7 @@ function AdminMonthlyReport() {
               </div>
             )}
             <div className={`border-t px-6 py-3 text-xs ${tableBorder} ${mutedText}`}>
-              Official CampusFix monthly administration summary Â· Medi-Caps University
+              Official CampusFix monthly administration summary · Medi-Caps University
             </div>
           </section>
         </main>

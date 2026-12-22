@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useRef, useState } from "react";
@@ -128,7 +128,7 @@ const currentSection =
   };
 
   const formatDate = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -245,32 +245,32 @@ const currentSection =
     {
       id: "dashboard",
       label: "Dashboard",
-      icon: "âŒ‚",
+      icon: "⌂",
     },
     {
       id: "profile",
       label: "My Profile",
-      icon: "â™™",
+      icon: "♙",
     },
     {
       id: "report",
       label: "Report Problem",
-      icon: "ï¼‹",
+      icon: "＋",
     },
     {
       id: "complaints",
       label: "All Complaints",
-      icon: "â–¤",
+      icon: "▤",
     },
     {
       id: "chatbot",
       label: "AI Chatbot",
-      icon: "âœ¦",
+      icon: "✦",
     },
     {
       id: "activity",
       label: "My Activity",
-      icon: "â—·",
+      icon: "◷",
     },
   ];
 
@@ -320,7 +320,7 @@ const currentSection =
                     className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-indigo-600 text-white shadow-md transition hover:bg-indigo-700"
                     title="Change profile photo"
                   >
-                    âœŽ
+                    ✎
                   </button>
 
                   <input
@@ -397,14 +397,14 @@ const currentSection =
             <div className="grid gap-4 sm:grid-cols-2">
               {
                 [
-                  ["Full Name", user.name || "â€”"],
-                  ["Enrollment No.", user.enrollmentNumber || "â€”"],
+                  ["Full Name", user.name || "—"],
+                  ["Enrollment No.", user.enrollmentNumber || "—"],
                   ["University", "Medi-Caps University"],
                   ["Course", "B.Tech"],
-                  ["Branch", user.branch || "â€”"],
-                  ["Semester", user.semester || "â€”"],
-                  ["Section", user.classSection || "â€”"],
-                  ["Department", user.department || "â€”"],
+                  ["Branch", user.branch || "—"],
+                  ["Semester", user.semester || "—"],
+                  ["Section", user.classSection || "—"],
+                  ["Department", user.department || "—"],
                 ].map(([label, value]) => (
                 <div
                   key={label}
@@ -462,7 +462,7 @@ const currentSection =
                   className={`mt-1 break-all text-sm font-bold ${darkMode ? "text-slate-200" : "text-slate-800"
                     }`}
                 >
-                  {user.email || "â€”"}
+                  {user.email || "—"}
                 </p>
               </div>
 
@@ -500,7 +500,7 @@ const currentSection =
                 </div>
 
                 <span className="text-xl font-bold text-indigo-600">
-                  â†’
+                  →
                 </span>
               </button>
             </div>
@@ -538,28 +538,28 @@ const currentSection =
             {
               label: "Total",
               value: total,
-              icon: "â–¤",
+              icon: "▤",
               bg: "bg-indigo-50",
               text: "text-indigo-600",
             },
             {
               label: "Pending",
               value: pending,
-              icon: "â—·",
+              icon: "◷",
               bg: "bg-amber-50",
               text: "text-amber-600",
             },
             {
               label: "In Progress",
               value: inProgress,
-              icon: "â†»",
+              icon: "↻",
               bg: "bg-blue-50",
               text: "text-blue-600",
             },
             {
               label: "Resolved",
               value: resolved,
-              icon: "âœ“",
+              icon: "✓",
               bg: "bg-emerald-50",
               text: "text-emerald-600",
             },
@@ -653,8 +653,8 @@ const currentSection =
                     </p>
 
                     <p className="mt-1 text-xs text-slate-400">
-                      {complaint.block || "â€”"} â€¢ Room{" "}
-                      {complaint.room || "â€”"} â€¢{" "}
+                      {complaint.block || "—"} • Room{" "}
+                      {complaint.room || "—"} •{" "}
                       {formatDate(complaint.createdAt)}
                     </p>
                   </div>
@@ -667,7 +667,7 @@ const currentSection =
                     {complaint.status || "Pending"}
                   </span>
 
-                  <span className="text-slate-400">â€º</span>
+                  <span className="text-slate-400">›</span>
                 </button>
               ))}
             </div>
@@ -701,7 +701,7 @@ const currentSection =
             </div>
 
             <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Welcome back, {user.name?.split(" ")[0] || "Student"} ðŸ‘‹
+              Welcome back, {user.name?.split(" ")[0] || "Student"} 👋
             </h1>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100 sm:text-base">
@@ -723,7 +723,7 @@ const currentSection =
                 onClick={goToComplaints}
                 className="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-extrabold text-white backdrop-blur transition hover:bg-white/20"
               >
-                Track Complaints â†’
+                Track Complaints →
               </button>
             </div>
           </div>
@@ -760,7 +760,7 @@ const currentSection =
                 </span>
 
                 <span className="text-slate-300 transition group-hover:text-indigo-500">
-                  â†’
+                  →
                 </span>
               </div>
 
@@ -786,11 +786,11 @@ const currentSection =
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl font-black text-blue-600">
-                  â–¤
+                  ▤
                 </span>
 
                 <span className="text-slate-300 transition group-hover:text-blue-500">
-                  â†’
+                  →
                 </span>
               </div>
 
@@ -816,11 +816,11 @@ const currentSection =
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl font-black text-emerald-600">
-                  â—·
+                  ◷
                 </span>
 
                 <span className="text-slate-300 transition group-hover:text-emerald-500">
-                  â†’
+                  →
                 </span>
               </div>
 
@@ -846,11 +846,11 @@ const currentSection =
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-xl font-black text-violet-600">
-                  âœ¦
+                  ✦
                 </span>
 
                 <span className="text-slate-300 transition group-hover:text-violet-500">
-                  â†’
+                  →
                 </span>
               </div>
 
@@ -888,7 +888,7 @@ const currentSection =
               onClick={goToComplaints}
               className="text-sm font-bold text-indigo-600 hover:text-indigo-700"
             >
-              View all â†’
+              View all →
             </button>
           </div>
 
@@ -897,35 +897,35 @@ const currentSection =
               {
                 label: "Total",
                 value: total,
-                icon: "â–¤",
+                icon: "▤",
                 bg: "bg-indigo-50",
                 text: "text-indigo-600",
               },
               {
                 label: "Pending",
                 value: pending,
-                icon: "â—·",
+                icon: "◷",
                 bg: "bg-amber-50",
                 text: "text-amber-600",
               },
               {
                 label: "Assigned",
                 value: assigned,
-                icon: "â†—",
+                icon: "↗",
                 bg: "bg-violet-50",
                 text: "text-violet-600",
               },
               {
                 label: "In Progress",
                 value: inProgress,
-                icon: "â†»",
+                icon: "↻",
                 bg: "bg-blue-50",
                 text: "text-blue-600",
               },
               {
                 label: "Resolved",
                 value: resolved,
-                icon: "âœ“",
+                icon: "✓",
                 bg: "bg-emerald-50",
                 text: "text-emerald-600",
               },
@@ -1049,8 +1049,8 @@ const currentSection =
                         </p>
 
                         <p className="mt-1 truncate text-xs text-slate-400">
-                          {complaint.block || "â€”"} â€¢ Room{" "}
-                          {complaint.room || "â€”"} â€¢{" "}
+                          {complaint.block || "—"} • Room{" "}
+                          {complaint.room || "—"} •{" "}
                           {formatDate(complaint.createdAt)}
                         </p>
                       </div>
@@ -1074,7 +1074,7 @@ const currentSection =
                       </span>
 
                       <span className="ml-1 text-slate-300 transition group-hover:text-indigo-500">
-                        â†’
+                        →
                       </span>
                     </div>
                   </button>
@@ -1093,7 +1093,7 @@ const currentSection =
           >
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-xl text-indigo-600">
-                â™¡
+                ♡
               </div>
 
               <div>
@@ -1290,7 +1290,7 @@ if (currentSection === "notifications") {
                     : "bg-slate-100 text-slate-600"
                 }`}
               >
-                {darkMode ? "â˜€" : "â˜¾"}
+                {darkMode ? "☀" : "☾"}
               </span>
 
               <span className="text-sm font-bold">
@@ -1312,7 +1312,7 @@ if (currentSection === "notifications") {
                   darkMode ? "bg-slate-800 text-slate-400" : "bg-slate-50 text-slate-500"
                 }`}
               >
-                â†ª
+                ↪
               </span>
 
               <span className="text-sm font-bold">
@@ -1351,7 +1351,7 @@ if (currentSection === "notifications") {
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                   }`}
               >
-                {sidebarOpen ? "â€¹" : "â˜°"}
+                {sidebarOpen ? "‹" : "☰"}
               </button>
 
               {/* Medi-Caps Logo */}
@@ -1429,7 +1429,7 @@ if (currentSection === "notifications") {
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <p className="text-xs font-medium text-slate-400">
-              Â© {new Date().getFullYear()} CampusFix â€¢ Medi-Caps University
+              © {new Date().getFullYear()} CampusFix • Medi-Caps University
             </p>
 
             <p className="text-xs font-medium text-slate-400">
@@ -1449,4 +1449,3 @@ if (currentSection === "notifications") {
 }
 
 export default StudentDashboard;
-

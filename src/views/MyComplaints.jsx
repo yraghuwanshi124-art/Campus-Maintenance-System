@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import api from "../services/api";
@@ -73,7 +73,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
         }
       );
 
-      alert("Feedback submitted successfully! â­");
+      alert("Feedback submitted successfully! ⭐");
 
       setComplaints((prev) =>
         prev.map((complaint) =>
@@ -162,7 +162,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
   };
 
   const formatDateTime = (date) => {
-    if (!date) return "â€”";
+    if (!date) return "—";
 
     return new Date(date).toLocaleString("en-IN", {
       day: "2-digit",
@@ -259,7 +259,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                   : "bg-white text-indigo-600 hover:bg-indigo-100"
               }`}
             >
-              â† Dashboard
+              ← Dashboard
             </button>
           </div>
         </div>
@@ -277,7 +277,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                   : "bg-indigo-100 text-indigo-700"
               }`}
             >
-              ðŸ“‹ Student Portal
+              📋 Student Portal
             </div>
 
             <h1
@@ -340,7 +340,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                   isDark ? "bg-indigo-950/60 text-indigo-300" : "bg-indigo-100"
                 }`}
               >
-                ðŸ“‹
+                📋
               </div>
             </div>
           </div>
@@ -373,7 +373,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                   isDark ? "bg-orange-950/60 text-orange-300" : "bg-orange-100"
                 }`}
               >
-                ðŸ”§
+                🔧
               </div>
             </div>
           </div>
@@ -408,7 +408,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                     : "bg-emerald-100 text-emerald-700"
                 }`}
               >
-                âœ“
+                ✓
               </div>
             </div>
           </div>
@@ -428,7 +428,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                 isDark ? "bg-slate-800" : "bg-indigo-50"
               }`}
             >
-              ðŸ“‹
+              📋
             </div>
 
             <h3
@@ -452,7 +452,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
               onClick={() => navigate("/student/report")}
               className="mt-6 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700"
             >
-              ðŸ› ï¸ Report a Problem
+              🛠️ Report a Problem
             </button>
           </div>
         ) : (
@@ -480,7 +480,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-4">
                         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-2xl text-white shadow-md">
-                          ðŸ› ï¸
+                          🛠️
                         </div>
 
                         <div>
@@ -503,7 +503,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                           complaint.status
                         )}`}
                       >
-                        {complaint.status === "Resolved" && "âœ“ "}
+                        {complaint.status === "Resolved" && "✓ "}
                         {complaint.status}
                       </span>
                     </div>
@@ -518,7 +518,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">ðŸ“</span>
+                        <span className="text-lg">📍</span>
 
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Location
@@ -549,7 +549,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">âš¡</span>
+                        <span className="text-lg">⚡</span>
 
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Priority
@@ -572,7 +572,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">ðŸ“Š</span>
+                        <span className="text-lg">📊</span>
 
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                           Current Status
@@ -609,12 +609,12 @@ function MyComplaints({ darkMode: darkModeProp }) {
                       {isExpanded ? (
                         <>
                           Show Less
-                          <span className="text-base">â†‘</span>
+                          <span className="text-base">↑</span>
                         </>
                       ) : (
                         <>
                           Read More
-                          <span className="text-base">â†“</span>
+                          <span className="text-base">↓</span>
                         </>
                       )}
                     </button>
@@ -643,7 +643,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                               isDark ? "bg-slate-800" : "bg-indigo-100"
                             }`}
                           >
-                            ðŸ‘¨â€ðŸŽ“
+                            👨‍🎓
                           </div>
 
                           <div>
@@ -725,7 +725,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                 isDark ? "text-indigo-400" : "text-indigo-600"
                               }`}
                             >
-                              ðŸŽ“ {complaint.user?.classSection || "No class"}
+                              🎓 {complaint.user?.classSection || "No class"}
                             </p>
                           </div>
                         </div>
@@ -740,7 +740,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span>ðŸ“</span>
+                          <span>📝</span>
 
                           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                             Problem Description
@@ -770,7 +770,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                               isDark ? "bg-slate-800" : "bg-indigo-100"
                             }`}
                           >
-                            ðŸ•’
+                            🕒
                           </div>
 
                           <div>
@@ -809,7 +809,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                     : "bg-blue-100 text-blue-600"
                                 }`}
                               >
-                                âœ“
+                                ✓
                               </div>
 
                               <p
@@ -834,7 +834,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                 isDark ? "text-blue-400" : "text-blue-600"
                               }`}
                             >
-                              ðŸ•’ {formatDateTime(complaint.createdAt)}
+                              🕒 {formatDateTime(complaint.createdAt)}
                             </p>
                           </div>
 
@@ -858,7 +858,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                       : "bg-slate-100 text-slate-400"
                                 }`}
                               >
-                                {complaint.assignedAt ? "âœ“" : "2"}
+                                {complaint.assignedAt ? "✓" : "2"}
                               </div>
 
                               <p
@@ -888,7 +888,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                 </p>
 
                                 <p className="mt-2 text-xs font-semibold text-orange-500">
-                                  ðŸ•’ {formatDateTime(complaint.assignedAt)}
+                                  🕒 {formatDateTime(complaint.assignedAt)}
                                 </p>
                               </>
                             ) : (
@@ -924,7 +924,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                       : "bg-slate-100 text-slate-400"
                                 }`}
                               >
-                                {complaint.resolvedAt ? "âœ“" : "3"}
+                                {complaint.resolvedAt ? "✓" : "3"}
                               </div>
 
                               <p
@@ -951,7 +951,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                 </p>
 
                                 <p className="mt-2 text-xs font-semibold text-emerald-500">
-                                  ðŸ•’ {formatDateTime(complaint.resolvedAt)}
+                                  🕒 {formatDateTime(complaint.resolvedAt)}
                                 </p>
                               </>
                             ) : (
@@ -979,7 +979,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                           }`}
                         >
                           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
-                            ðŸ“· Problem Photo
+                            📷 Problem Photo
                           </p>
 
                           <img
@@ -1004,7 +1004,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                               isDark ? "text-amber-200" : "text-slate-800"
                             }`}
                           >
-                            â­ Complaint Feedback
+                            ⭐ Complaint Feedback
                           </h3>
 
                           {complaint.feedbackRating ? (
@@ -1018,8 +1018,8 @@ function MyComplaints({ darkMode: darkModeProp }) {
                               </p>
 
                               <div className="mt-2 text-2xl text-amber-400">
-                                {"â˜…".repeat(complaint.feedbackRating)}
-                                {"â˜†".repeat(5 - complaint.feedbackRating)}
+                                {"★".repeat(complaint.feedbackRating)}
+                                {"☆".repeat(5 - complaint.feedbackRating)}
                               </div>
 
                               {complaint.feedbackComment && (
@@ -1063,7 +1063,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                                           : "text-slate-300"
                                     }`}
                                   >
-                                    â˜…
+                                    ★
                                   </button>
                                 ))}
                               </div>
@@ -1129,7 +1129,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                             onClick={() => deleteComplaint(complaint._id)}
                             className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-red-700 hover:shadow-md"
                           >
-                            ðŸ—‘ï¸ Delete Complaint
+                            🗑️ Delete Complaint
                           </button>
                         </div>
                       </div>
@@ -1141,7 +1141,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
                           onClick={() => toggleComplaint(complaint._id)}
                           className="w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 hover:shadow-md"
                         >
-                          Show Less â†‘
+                          Show Less ↑
                         </button>
                       </div>
                     </div>
@@ -1179,7 +1179,7 @@ function MyComplaints({ darkMode: darkModeProp }) {
 
             <div>
               <p className="text-xs text-slate-400">
-                Smart Campus â€¢ Faster Resolution â€¢ Better Management
+                Smart Campus • Faster Resolution • Better Management
               </p>
 
               <p className="mt-1 text-xs text-slate-400">
@@ -1194,4 +1194,3 @@ function MyComplaints({ darkMode: darkModeProp }) {
 }
 
 export default MyComplaints;
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useState } from "react";
@@ -81,7 +81,7 @@ function ForgotPassword() {
           <div className="text-center">
 
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-3xl">
-              ðŸ”
+              🔐
             </div>
 
             <h1 className="mt-5 text-3xl font-bold text-slate-800">
@@ -151,7 +151,7 @@ function ForgotPassword() {
               onClick={() => navigate("/login")}
               className="font-semibold text-indigo-600 transition hover:text-indigo-700"
             >
-              â† Back to Login
+              ← Back to Login
             </button>
 
           </div>
@@ -170,4 +170,3 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword;
-

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useMemo, useState } from "react";
@@ -558,7 +558,7 @@ function TechnicianDashboard() {
       title: "Total Assigned",
       value: totalComplaints,
       detail: "All maintenance requests",
-      icon: "â–¤",
+      icon: "▤",
       color: "indigo",
       filter: "All",
     },
@@ -566,7 +566,7 @@ function TechnicianDashboard() {
       title: "Awaiting Start",
       value: assignedCount,
       detail: "Work not started",
-      icon: "â—·",
+      icon: "◷",
       color: "amber",
       filter: "Assigned",
     },
@@ -574,7 +574,7 @@ function TechnicianDashboard() {
       title: "In Progress",
       value: inProgressCount,
       detail: "Active maintenance work",
-      icon: "âš™",
+      icon: "⚙",
       color: "violet",
       filter: "In Progress",
     },
@@ -582,7 +582,7 @@ function TechnicianDashboard() {
       title: "Resolved",
       value: resolvedCount,
       detail: "Supervisor approved",
-      icon: "âœ“",
+      icon: "✓",
       color: "emerald",
       filter: "Resolved",
     },
@@ -692,7 +692,7 @@ function TechnicianDashboard() {
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <span className={refreshing ? "animate-spin" : ""}>â†»</span>
+                <span className={refreshing ? "animate-spin" : ""}>↻</span>
                 <span className="hidden sm:inline">
                   {refreshing ? "Refreshing" : "Refresh"}
                 </span>
@@ -757,7 +757,7 @@ function TechnicianDashboard() {
                     }}
                     className="rounded-xl bg-white px-5 py-3 text-xs font-black text-indigo-950 transition hover:-translate-y-0.5 hover:bg-indigo-50"
                   >
-                    View Assigned Work â†’
+                    View Assigned Work →
                   </button>
 
                   <button
@@ -950,7 +950,7 @@ function TechnicianDashboard() {
               {/* SEARCH */}
               <div className="relative mt-5">
                 <span className={`absolute left-4 top-1/2 -translate-y-1/2 ${mutedText}`}>
-                  âŒ•
+                  ⌕
                 </span>
                 <input
                   type="text"
@@ -1040,7 +1040,7 @@ function TechnicianDashboard() {
             {sortedComplaints.length === 0 ? (
               <div className="px-6 py-16 text-center">
                 <div className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl text-3xl ${softBg}`}>
-                  â–¤
+                  ▤
                 </div>
                 <h3 className={`mt-4 text-lg font-black ${heading}`}>
                   No Complaints Found
@@ -1103,9 +1103,9 @@ function TechnicianDashboard() {
 
                               <p className={`mt-1 text-xs ${mutedText}`}>
                                 {complaint.block || "Block not specified"}
-                                {" Â· "}
+                                {" · "}
                                 Room {complaint.room || "N/A"}
-                                {complaint.floor ? ` Â· Floor ${complaint.floor}` : ""}
+                                {complaint.floor ? ` · Floor ${complaint.floor}` : ""}
                               </p>
 
                               <p className={`mt-2 text-[10px] ${mutedText}`}>
@@ -1205,25 +1205,25 @@ function TechnicianDashboard() {
                                 onClick={() => updateStatus(id, "In Progress")}
                                 className="rounded-xl bg-violet-600 px-5 py-3 text-xs font-black text-white shadow-md transition hover:bg-violet-700 disabled:opacity-50"
                               >
-                                {startingId === id ? "Starting..." : "âš™ Start Work"}
+                                {startingId === id ? "Starting..." : "⚙ Start Work"}
                               </button>
                             )}
 
                             {isInProgress && !isPending && !isResolved && (
                               <span className="rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-xs font-bold text-violet-500">
-                                âš™ Work In Progress
+                                ⚙ Work In Progress
                               </span>
                             )}
 
                             {isPending && (
                               <span className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-500">
-                                â—· Awaiting Supervisor Verification
+                                ◷ Awaiting Supervisor Verification
                               </span>
                             )}
 
                             {isResolved && (
                               <span className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-500">
-                                âœ“ Verified & Resolved
+                                ✓ Verified & Resolved
                               </span>
                             )}
 
@@ -1239,7 +1239,7 @@ function TechnicianDashboard() {
                             onClick={() => toggleComplaint(id)}
                             className={`rounded-xl border px-4 py-2.5 text-xs font-bold ${card} ${bodyText}`}
                           >
-                            {expanded ? "Hide Details â†‘" : "View Full Details â†’"}
+                            {expanded ? "Hide Details ↑" : "View Full Details →"}
                           </button>
                         </div>
                       </div>
@@ -1343,7 +1343,7 @@ function TechnicianDashboard() {
                                           ? "bg-slate-700 text-slate-300"
                                           : "bg-slate-100 text-slate-500"
                                     }`}>
-                                      {step.complete ? "âœ“" : `0${i + 1}`}
+                                      {step.complete ? "✓" : `0${i + 1}`}
                                     </div>
                                     <p className={`mt-3 text-xs font-black ${heading}`}>
                                       {step.title}
@@ -1377,7 +1377,7 @@ function TechnicianDashboard() {
                                 {isPending && (
                                   <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
                                     <p className="text-sm font-black text-amber-500">
-                                      â—· Submission Sent for Verification
+                                      ◷ Submission Sent for Verification
                                     </p>
                                     <p className={`mt-2 text-xs leading-6 ${bodyText}`}>
                                       Your completion details have been submitted successfully. The supervisor must review and approve the work before this complaint becomes Resolved.
@@ -1404,7 +1404,7 @@ function TechnicianDashboard() {
                                 {isResolved && (
                                   <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
                                     <p className="text-sm font-black text-emerald-500">
-                                      âœ“ Work Approved by Supervisor
+                                      ✓ Work Approved by Supervisor
                                     </p>
                                     <p className={`mt-2 text-xs ${bodyText}`}>
                                       This maintenance request has been verified and marked as Resolved.
@@ -1491,14 +1491,14 @@ function TechnicianDashboard() {
                                           ? "border-slate-600 bg-slate-950 hover:border-indigo-500"
                                           : "border-slate-300 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50"
                                       }`}>
-                                        <span className="text-3xl">ðŸ“·</span>
+                                        <span className="text-3xl">📷</span>
                                         <span className={`mt-3 text-sm font-bold ${heading}`}>
                                           {selectedFiles[id]
                                             ? "Photo selected"
                                             : "Choose completion photo"}
                                         </span>
                                         <span className={`mt-1 text-[10px] ${mutedText}`}>
-                                          JPG Â· PNG Â· WEBP
+                                          JPG · PNG · WEBP
                                         </span>
 
                                         <input
@@ -1530,7 +1530,7 @@ function TechnicianDashboard() {
                                       {selectedFiles[id] && (
                                         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3">
                                           <p className="truncate text-xs font-bold text-indigo-500">
-                                            ðŸ“Ž {selectedFiles[id].name}
+                                            📎 {selectedFiles[id].name}
                                           </p>
                                           <button
                                             type="button"
@@ -1563,8 +1563,8 @@ function TechnicianDashboard() {
                                       {uploadingId === id
                                         ? "Uploading & Submitting..."
                                         : isRejected
-                                          ? "â†» Resubmit for Verification"
-                                          : "âœ“ Done â€” Submit for Supervisor Verification"}
+                                          ? "↻ Resubmit for Verification"
+                                          : "✓ Done — Submit for Supervisor Verification"}
                                     </button>
                                   </div>
                                 )}
@@ -1608,7 +1608,7 @@ function TechnicianDashboard() {
                               onClick={() => toggleComplaint(id)}
                               className={`w-full rounded-xl py-2.5 text-xs font-bold ${softBg} ${bodyText}`}
                             >
-                              Close Details â†‘
+                              Close Details ↑
                             </button>
                           </div>
                         </div>
@@ -1640,25 +1640,25 @@ function TechnicianDashboard() {
                   number: "01",
                   title: "Review Assignment",
                   text: "Check the complaint, location, priority and deadline.",
-                  icon: "â–¤",
+                  icon: "▤",
                 },
                 {
                   number: "02",
                   title: "Start Work",
                   text: "Click Start Work and begin maintenance.",
-                  icon: "âš™",
+                  icon: "⚙",
                 },
                 {
                   number: "03",
                   title: "Submit Evidence",
                   text: "Add resolution remarks and upload the completion photo.",
-                  icon: "â–§",
+                  icon: "▧",
                 },
                 {
                   number: "04",
                   title: "Supervisor Review",
                   text: "Wait for verification. Approval marks the task Resolved.",
-                  icon: "âœ“",
+                  icon: "✓",
                 },
               ].map((step) => (
                 <div key={step.number} className={`rounded-2xl border p-5 ${card}`}>
@@ -1689,11 +1689,11 @@ function TechnicianDashboard() {
                   CampusFix
                 </p>
                 <p className={`mt-1 text-[10px] ${mutedText}`}>
-                  Medi-Caps University Â· Maintenance Operations
+                  Medi-Caps University · Maintenance Operations
                 </p>
               </div>
               <p className={`text-[10px] ${mutedText}`}>
-                Smart Campus Â· Efficient Maintenance Â· Verified Resolution
+                Smart Campus · Efficient Maintenance · Verified Resolution
               </p>
             </div>
           </footer>
@@ -1709,4 +1709,3 @@ function TechnicianDashboard() {
 }
 
 export default TechnicianDashboard;
-

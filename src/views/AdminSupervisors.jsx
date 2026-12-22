@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -394,7 +394,7 @@ function AdminSupervisors() {
                 onClick={resetForm}
                 className="text-2xl opacity-60 hover:opacity-100"
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -537,4 +537,3 @@ function AdminSupervisors() {
 }
 
 export default AdminSupervisors;
-

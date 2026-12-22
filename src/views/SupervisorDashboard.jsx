@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -335,7 +335,7 @@ const SupervisorDashboard = () => {
     if (complaint.floor) parts.push(`Floor ${complaint.floor}`);
     if (complaint.room) parts.push(`Room ${complaint.room}`);
 
-    return parts.length ? parts.join(" â€¢ ") : "Location not available";
+    return parts.length ? parts.join(" • ") : "Location not available";
   };
 
   // Statistics cards
@@ -344,7 +344,7 @@ const SupervisorDashboard = () => {
       label: "Total Complaints",
       value: totalComplaints,
       note: "All assigned complaints",
-      icon: "ðŸ“¥",
+      icon: "📥",
       color: "indigo",
       filter: "All",
     },
@@ -352,7 +352,7 @@ const SupervisorDashboard = () => {
       label: "Pending Assignment",
       value: pendingAssignment,
       note: "Need technician assignment",
-      icon: "â³",
+      icon: "⏳",
       color: "amber",
       filter: "Pending",
     },
@@ -360,7 +360,7 @@ const SupervisorDashboard = () => {
       label: "Active Complaints",
       value: activeComplaints,
       note: "Assigned or in progress",
-      icon: "ðŸ”§",
+      icon: "🔧",
       color: "violet",
       filter: "Active",
     },
@@ -368,7 +368,7 @@ const SupervisorDashboard = () => {
       label: "Resolved",
       value: resolvedComplaints,
       note: "Verified completed work",
-      icon: "âœ…",
+      icon: "✅",
       color: "emerald",
       filter: "Resolved",
     },
@@ -376,7 +376,7 @@ const SupervisorDashboard = () => {
       label: "Overdue Complaints",
       value: overdueComplaints,
       note: "Resolution deadline crossed",
-      icon: "âš ï¸",
+      icon: "⚠️",
       color: "red",
       filter: "Overdue",
     },
@@ -384,7 +384,7 @@ const SupervisorDashboard = () => {
       label: "Awaiting Verification",
       value: awaitingVerification,
       note: "Review technician submissions",
-      icon: "ðŸ”",
+      icon: "🔍",
       color: "cyan",
       filter: "Verification",
     },
@@ -458,7 +458,7 @@ const SupervisorDashboard = () => {
                 }`}
                 title="Refresh complaints"
               >
-                <span className={refreshing ? "animate-spin" : ""}>â†»</span>
+                <span className={refreshing ? "animate-spin" : ""}>↻</span>
 
                 <span className="hidden sm:inline">
                   {refreshing ? "Refreshing..." : "Refresh"}
@@ -476,7 +476,7 @@ const SupervisorDashboard = () => {
                 title="Notifications"
                 aria-label="Notifications"
               >
-                ðŸ””
+                🔔
                 <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white" />
               </button>
             </div>
@@ -520,7 +520,7 @@ const SupervisorDashboard = () => {
                     onClick={() => navigate("/supervisor/complaints")}
                     className="rounded-xl bg-white px-5 py-3 text-sm font-black text-indigo-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-50"
                   >
-                    Manage Complaints â†’
+                    Manage Complaints →
                   </button>
 
                   <button
@@ -534,7 +534,7 @@ const SupervisorDashboard = () => {
               </div>
 
               <div className="hidden min-w-52 rounded-3xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur-md lg:block">
-                <div className="text-5xl">ðŸ› ï¸</div>
+                <div className="text-5xl">🛠️</div>
                 <p className="mt-3 text-sm font-black">Operations</p>
 
                 <p className="mt-1 text-xs text-indigo-100">
@@ -647,7 +647,7 @@ const SupervisorDashboard = () => {
                   onClick={() => navigate("/supervisor/complaints")}
                   className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-black text-white shadow-md shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700"
                 >
-                  Manage All Complaints â†’
+                  Manage All Complaints →
                 </button>
               </div>
 
@@ -655,7 +655,7 @@ const SupervisorDashboard = () => {
               <div className="mt-6">
                 <div className="relative">
                   <span className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 ${mutedText}`}>
-                    ðŸ”
+                    🔍
                   </span>
 
                   <input
@@ -677,7 +677,7 @@ const SupervisorDashboard = () => {
                       className={`absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold ${mutedText}`}
                       aria-label="Clear search"
                     >
-                      âœ•
+                      ✕
                     </button>
                   )}
                 </div>
@@ -725,7 +725,7 @@ const SupervisorDashboard = () => {
                     : "border-slate-300 bg-slate-50"
                 }`}>
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-2xl">
-                    â³
+                    ⏳
                   </div>
 
                   <h3 className={`mt-4 font-black ${heading}`}>
@@ -743,7 +743,7 @@ const SupervisorDashboard = () => {
                     : "border-slate-300 bg-slate-50"
                 }`}>
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-100 text-3xl">
-                    ðŸ“‹
+                    📋
                   </div>
 
                   <h3 className={`mt-4 text-lg font-black ${heading}`}>
@@ -795,7 +795,7 @@ const SupervisorDashboard = () => {
                             />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center text-5xl">
-                              ðŸ§°
+                              🧰
                             </div>
                           )}
 
@@ -813,7 +813,7 @@ const SupervisorDashboard = () => {
 
                           {overdue && (
                             <span className="absolute right-3 top-3 rounded-lg border border-red-300 bg-red-600 px-2.5 py-1 text-[10px] font-black text-white shadow-lg">
-                              âš  OVERDUE
+                              ⚠ OVERDUE
                             </span>
                           )}
 
@@ -843,7 +843,7 @@ const SupervisorDashboard = () => {
                           </h3>
 
                           <p className="mt-2 flex items-start gap-2 text-sm font-bold text-indigo-500">
-                            <span>ðŸ“</span>
+                            <span>📍</span>
                             <span>{getLocationText(complaint)}</span>
                           </p>
 
@@ -877,7 +877,7 @@ const SupervisorDashboard = () => {
                               <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${
                                 darkMode ? "bg-slate-800" : "bg-white"
                               }`}>
-                                ðŸ› ï¸
+                                🛠️
                               </div>
                             </div>
                           </div>
@@ -916,7 +916,7 @@ const SupervisorDashboard = () => {
                               </div>
 
                               <span className="text-xl">
-                                {overdue ? "âš ï¸" : "ðŸ•’"}
+                                {overdue ? "⚠️" : "🕒"}
                               </span>
                             </div>
                           </div>
@@ -966,7 +966,7 @@ const SupervisorDashboard = () => {
                             onClick={() => openComplaint(complaint._id)}
                             className="mt-5 w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-black text-white shadow-md shadow-indigo-600/15 transition hover:bg-indigo-700"
                           >
-                            Manage Complaint â†’
+                            Manage Complaint →
                           </button>
                         </div>
                       </article>
@@ -1000,7 +1000,7 @@ const SupervisorDashboard = () => {
                     onClick={() => navigate("/supervisor/complaints")}
                     className="rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white transition hover:bg-indigo-700"
                   >
-                    Open Full Complaint Manager â†’
+                    Open Full Complaint Manager →
                   </button>
                 </div>
               )}
@@ -1026,19 +1026,19 @@ const SupervisorDashboard = () => {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 {
-                  icon: "ðŸ“‹",
+                  icon: "📋",
                   title: "Manage Complaints",
                   description: "Review requests and assign suitable technicians.",
                   route: "/supervisor/complaints",
                 },
                 {
-                  icon: "ðŸ› ï¸",
+                  icon: "🛠️",
                   title: "Manage Technicians",
                   description: "View and manage campus technicians.",
                   route: "/supervisor/technicians",
                 },
                 {
-                  icon: "ðŸ””",
+                  icon: "🔔",
                   title: "Notifications",
                   description: "Open your notification center.",
                   route: "/supervisor/notifications",
@@ -1060,7 +1060,7 @@ const SupervisorDashboard = () => {
                     </div>
 
                     <span className={`text-lg transition group-hover:translate-x-1 ${mutedText}`}>
-                      â†’
+                      →
                     </span>
                   </div>
 
@@ -1096,28 +1096,28 @@ const SupervisorDashboard = () => {
               {[
                 {
                   step: "01",
-                  icon: "ðŸŽ“",
+                  icon: "🎓",
                   title: "Student Reports",
                   description: "Student reports a maintenance issue.",
                   active: false,
                 },
                 {
                   step: "02",
-                  icon: "ðŸ‘¨â€ðŸ’¼",
+                  icon: "👨‍💼",
                   title: "Admin Assigns",
                   description: "Admin forwards the complaint to the Supervisor.",
                   active: false,
                 },
                 {
                   step: "03",
-                  icon: "ðŸ§‘â€ðŸ’¼",
+                  icon: "🧑‍💼",
                   title: "Supervisor Assigns",
                   description: "Supervisor assigns a technician and sets a resolution deadline.",
                   active: true,
                 },
                 {
                   step: "04",
-                  icon: "ðŸ”§",
+                  icon: "🔧",
                   title: "Completion Verification",
                   description: "Technician submits remarks and photo. Supervisor verifies the work.",
                   active: false,
@@ -1181,7 +1181,7 @@ const SupervisorDashboard = () => {
               <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${
                 darkMode ? "bg-blue-900/60" : "bg-white"
               }`}>
-                ðŸ”’
+                🔒
               </div>
 
               <div>
@@ -1217,10 +1217,10 @@ const SupervisorDashboard = () => {
               </div>
 
               <div className={`text-xs ${mutedText}`}>
-                <p>Smart Campus â€¢ Faster Resolution â€¢ Better Management</p>
+                <p>Smart Campus • Faster Resolution • Better Management</p>
 
                 <p className="mt-1">
-                  Â© 2026 Medi-Caps University
+                  © 2026 Medi-Caps University
                 </p>
               </div>
             </div>
@@ -1232,4 +1232,3 @@ const SupervisorDashboard = () => {
 };
 
 export default SupervisorDashboard;
-

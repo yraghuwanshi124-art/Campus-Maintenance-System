@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 
 import { useEffect, useState } from "react";
@@ -822,7 +822,7 @@ const StudentNotifications = ({ darkMode = false }) => {
                                         </div>
 
                                         <p className="mt-3 text-xs font-semibold text-indigo-500">
-                                            View Details â†’
+                                            View Details →
                                         </p>
                                     </button>
 

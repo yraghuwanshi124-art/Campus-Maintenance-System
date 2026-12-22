@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useMemo, useRef, useState, useEffect } from "react";
 import {
@@ -45,7 +45,7 @@ const CampusFixChatbot = ({ darkMode: darkModeProp }) => {
       id: "initial-greeting",
       sender: "bot",
       text:
-        "Hello! ðŸ‘‹ I am CampusFix AI.\n\nYou can ask me anything about CampusFix, filing complaints, technician assignments, block admins, maintenance tracking, or status updates.\n\nAap Hindi, English aur Hinglish mein bhi mujhse baat kar sakte ho.",
+        "Hello! 👋 I am CampusFix AI.\n\nYou can ask me anything about CampusFix, filing complaints, technician assignments, block admins, maintenance tracking, or status updates.\n\nAap Hindi, English aur Hinglish mein bhi mujhse baat kar sakte ho.",
     }),
     []
   );
@@ -497,4 +497,3 @@ const CampusFixChatbot = ({ darkMode: darkModeProp }) => {
 };
 
 export default CampusFixChatbot;
-
