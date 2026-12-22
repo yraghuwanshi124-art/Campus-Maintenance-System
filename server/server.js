@@ -11,10 +11,13 @@
   const notificationRoutes = require("./routes/notificationRoutes");
   const chatbotRoutes = require("./routes/chatbotRoutes");
 
-  const { startReminderScheduler } = require("./services/reminderScheduler");
-const dns = require("dns");
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
-  const app = express();
+const { startReminderScheduler } = require("./services/reminderScheduler");
+const connectDB = require("../src/lib/db");
+if (!process.env.VERCEL) {
+  const dns = require("dns");
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
+const app = express();
 
   const allowedOrigins = [
     "http://localhost:5173",
@@ -52,6 +55,16 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
   app.use(cors(corsOptions));
   app.use(express.json());
 
+  app.use(async (req, res, next) => {
+    try {
+      await connectDB();
+      next();
+    } catch (error) {
+      console.error("MongoDB connection failed:", error);
+      res.status(500).json({ message: "Database connection failed" });
+    }
+  });
+
   app.get("/", (req, res) => {
     res.send("College Maintenance Server is running!");
   });
@@ -69,21 +82,15 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
   app.use("/api/chatbot", chatbotRoutes);
 
 
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB connected successfully");
-
-    // Start reminder scheduler only when server runs directly.
-    if (require.main === module) {
-      startReminderScheduler();
-    }
-  })
-  .catch((error) => {
-    console.error("MongoDB connection failed:", error);
-  });
-
 if (require.main === module) {
+  connectDB()
+    .then(() => {
+      startReminderScheduler();
+    })
+    .catch((error) => {
+      console.error("MongoDB connection failed:", error);
+    });
+
   const PORT = process.env.PORT || 5000;
 
   app.listen(PORT, () => {

@@ -1,15 +1,8 @@
-# node_modules/
-# .env
-# .env.*
-# !.env.example
-
-# dist/
-# build/
-
-# .DS_Store
-# Thumbs.db
-
 node_modules/
+.next/
+out/
 dist/
 .env
+.env.*
+!.env.example
 admin-backup.json
