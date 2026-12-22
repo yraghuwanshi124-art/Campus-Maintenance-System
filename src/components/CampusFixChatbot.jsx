@@ -265,7 +265,7 @@ const CampusFixChatbot = ({ darkMode: darkModeProp }) => {
             </p>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
             {quickQuestions.map((question) => (
               <button
                 key={question}
@@ -289,7 +289,7 @@ const CampusFixChatbot = ({ darkMode: darkModeProp }) => {
         ================================================== */}
         <div className="flex min-h-0 flex-1 flex-col">
           <div
-            className={`flex-1 space-y-5 overflow-y-auto px-4 py-6 sm:px-6 ${
+            className={`no-scrollbar flex-1 space-y-5 overflow-y-auto px-4 py-6 sm:px-6 ${
               darkMode ? "bg-slate-950/60" : "bg-slate-50/40"
             }`}
           >

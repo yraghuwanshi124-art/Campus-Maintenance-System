@@ -123,3 +123,12 @@ html, body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
