@@ -63,20 +63,27 @@ export function useLocation() {
 
 export function NavLink({ to, end = false, className, children, ...rest }) {
   const pathname = usePathname() || "/";
+
   const isActive = end
     ? pathname === to
     : pathname === to || (to !== "/" && pathname.startsWith(`${to}/`));
 
   const computedClassName =
-    typeof className === "function" ? className({ isActive }) : className;
+    typeof className === "function"
+      ? className({ isActive })
+      : className;
+
+  const computedChildren =
+    typeof children === "function"
+      ? children({ isActive })
+      : children;
 
   return (
     <Link href={to} className={computedClassName} {...rest}>
-      {children}
+      {computedChildren}
     </Link>
   );
 }
-
 export function Navigate({ to, replace = true }) {
   const router = useRouter();
 

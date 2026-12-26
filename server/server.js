@@ -14,10 +14,12 @@ const mongoose = require("mongoose");
 
 const { startReminderScheduler } = require("./services/reminderScheduler");
 const connectDB = require("../src/lib/db");
-if (!process.env.VERCEL) {
-  const dns = require("dns");
-  dns.setServers(["8.8.8.8", "1.1.1.1"]);
-}
+// if (!process.env.VERCEL) {
+//   const dns = require("dns");
+//   dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// }
+// const dns = require("dns");
+// dns.setServers(["10.196.142.246"]);
 const app = express();
 app.set("trust proxy", 1);
 

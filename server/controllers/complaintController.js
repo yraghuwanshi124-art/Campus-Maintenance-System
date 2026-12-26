@@ -12,6 +12,47 @@ const {
   createNotification,
 } = require("../utils/notificationService");
 
+const normalizeBlock = (block) => {
+  const cleaned = String(block || "").trim().replace(/\s+/g, " ");
+  if (!cleaned) return "";
+
+  const shortMatch = cleaned.match(/^([A-Za-z0-9]+)$/i);
+  if (shortMatch) {
+    return `${shortMatch[1].toUpperCase()} Block`;
+  }
+
+  const blockMatch = cleaned.match(/^([A-Za-z0-9]+)\s*Block$/i);
+  if (blockMatch) {
+    return `${blockMatch[1].toUpperCase()} Block`;
+  }
+
+  return cleaned;
+};
+
+const getBlockVariants = (block) => {
+  const trimmed = String(block || "").trim();
+  const normalized = normalizeBlock(trimmed);
+  if (!normalized) return [];
+
+  const variants = new Set([trimmed, normalized]);
+  const match = normalized.match(/^([A-Za-z0-9]+)\s+Block$/i);
+  if (match) {
+    variants.add(match[1].toUpperCase());
+  }
+
+  return [...variants].filter(Boolean);
+};
+
+const expandAssignedBlocks = (blocks = []) => {
+  const expanded = new Set();
+  for (const block of blocks || []) {
+    for (const variant of getBlockVariants(block)) {
+      expanded.add(variant);
+    }
+  }
+  return [...expanded];
+};
+
 // =====================================================
 // CREATE COMPLAINT
 // STUDENT → BLOCK ADMIN NOTIFICATION
@@ -55,8 +96,11 @@ const createComplaint = async (req, res) => {
     // CHECK DUPLICATE ACTIVE COMPLAINT
     // =================================================
 
+    const normalizedBlock = normalizeBlock(block);
+    const blockVariants = getBlockVariants(normalizedBlock);
+
     const existingComplaint = await Complaint.findOne({
-      block: block.trim(),
+      block: { $in: blockVariants },
       room: room.trim(),
       category: category.trim(),
       status: {
@@ -94,14 +138,19 @@ const createComplaint = async (req, res) => {
     // FIND ADMIN ASSIGNED TO THIS BLOCK
     // =================================================
 
-    const blockAdmin = await User.findOne({
-      role: "admin",
-      assignedBlocks: block.trim(),
-    });
+    const blockAdmin =
+      (await User.findOne({
+        role: "admin",
+        assignedBlocks: normalizedBlock,
+      })) ||
+      (await User.findOne({
+        role: "admin",
+        assignedBlocks: { $in: blockVariants },
+      }));
 
     if (!blockAdmin) {
       return res.status(400).json({
-        message: `No admin is assigned to ${block.trim()}.`,
+        message: `No admin is assigned to ${normalizedBlock}.`,
       });
     }
 
@@ -112,7 +161,7 @@ const createComplaint = async (req, res) => {
     const complaint = await Complaint.create({
       user: req.user.userId,
       admin: blockAdmin._id,
-      block: block.trim(),
+      block: normalizedBlock,
       floor: floor ? floor.trim() : "",
       room: room.trim(),
       mobileNumber: trimmedMobile,
@@ -307,7 +356,7 @@ const getAllComplaints = async (req, res) => {
 
     const complaints = await Complaint.find({
       block: {
-        $in: admin.assignedBlocks || [],
+        $in: expandAssignedBlocks(admin.assignedBlocks),
       },
       isFake: { $ne: true },
     })
@@ -482,9 +531,6 @@ const assignComplaint = async (req, res) => {
         message: "Only an admin can assign complaints",
       });
     }
-
-    const normalizeBlock = (block) =>
-      String(block || "").trim().toLowerCase();
 
     const canManageBlock = (admin.assignedBlocks || []).some(
       (block) =>
@@ -672,9 +718,6 @@ const updateComplaintDeadline = async (req, res) => {
     }
 
     // Verify Admin's block access.
-    const normalizeBlock = (block) =>
-      String(block || "").trim().toLowerCase();
-
     const canManageBlock = (admin.assignedBlocks || []).some(
       (block) =>
         normalizeBlock(block) === normalizeBlock(complaint.block)
@@ -1005,8 +1048,8 @@ const markComplaintAsFake = async (req, res) => {
 
     const canManageBlock = (admin.assignedBlocks || []).some(
       (block) =>
-        String(block).trim().toLowerCase() ===
-        String(existingComplaint.block).trim().toLowerCase()
+        normalizeBlock(block) ===
+        normalizeBlock(existingComplaint.block)
     );
 
     if (!canManageBlock) {
@@ -1094,7 +1137,7 @@ const getFakeComplaints = async (req, res) => {
     }
 
     const complaints = await Complaint.find({
-      block: { $in: admin.assignedBlocks || [] },
+      block: { $in: expandAssignedBlocks(admin.assignedBlocks) },
       isFake: true,
     })
       .populate(
